@@ -1,0 +1,2713 @@
+               <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Loop - All-in-One Calculator Hub</title>
+    <meta name="description" content="Calculator Loop - 200 free specialized calculators for finance, health, math, travel and daily life — accurate, fast, and mobile-friendly.">
+    <meta name="keywords" content="calculator, bmi calculator, loan calculator, unit converter, finance calculators, health calculators, online tools">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.calculatorloop.example/">
+    <meta name="theme-color" content="#3b82f6">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Calculator Loop - All-in-One Calculator Hub">
+    <meta property="og:description" content="200+ free specialized calculators for finance, health, math and everyday tasks. Fast, accurate, and mobile-optimized.">
+    <meta property="og:url" content="https://www.calculatorloop.example/">
+    <meta property="og:site_name" content="Calculator Loop">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculator Loop - All-in-One Calculator Hub">
+    <meta name="twitter:description" content="200+ free specialized calculators for finance, health, math and everyday tasks. Fast, accurate, and mobile-optimized.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            blue: '#3b82f6',
+                            green: '#10b981',
+                            purple: '#8b5cf6',
+                            red: '#ef4444'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0,0,0,0.05)',
+                        'soft-dark': '0 4px 20px rgba(0,0,0,0.2)',
+                        'glow-blue': '0 0 15px rgba(59, 130, 246, 0.5)',
+                        'glow-green': '0 0 15px rgba(16, 185, 129, 0.5)',
+                        'glow-purple': '0 0 15px rgba(139, 92, 246, 0.5)',
+                        'glow-red': '0 0 15px rgba(239, 68, 68, 0.5)'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+        <script>
+    // Health modal: static manifest of pages created under health-fitness/
+    document.addEventListener('DOMContentLoaded', function(){
+            const HEALTH_TOOLS = [
+                {href: 'Health & Lifestyle/bmi-calculator.html', title: 'BMI Calculator', desc: 'Body Mass Index calculator'},
+                {href: 'Health & Lifestyle/bmr-calculator.html', title: 'BMR Calculator', desc: 'Basal Metabolic Rate estimates'},
+                {href: 'Health & Lifestyle/calorie-calculator.html', title: 'Calorie Calculator', desc: 'Daily calorie needs (TDEE) estimate'},
+                {href: 'Health & Lifestyle/calories-burned-calculator.html', title: 'Calories Burned', desc: 'Estimate calories burned during activities'},
+                {href: 'Health & Lifestyle/ideal-weight-calculator.html', title: 'Ideal Weight', desc: 'Ideal weight estimates'},
+                {href: 'Health & Lifestyle/lean-body-mass-calculator.html', title: 'Lean Body Mass', desc: 'Estimate lean body mass'},
+                {href: 'Health & Lifestyle/target-heart-rate-calculator.html', title: 'Target Heart Rate', desc: 'Karvonen target heart rate zones'},
+                {href: 'Health & Lifestyle/army-body-fat-calculator.html', title: 'Army Body Fat', desc: 'Army body fat estimate'},
+                {href: 'Health & Lifestyle/one-rep-max-calculator.html', title: 'One Rep Max', desc: 'Predict strength 1RM values'},
+                {href: 'Health & Lifestyle/healthy-weight-calculator.html', title: 'Healthy Weight', desc: 'Healthy weight range based on BMI'},
+                {href: 'Health & Lifestyle/pregnancy-overview.html', title: 'Pregnancy Overview', desc: 'Pregnancy tools and due date calculators'},
+                {href: 'Health & Lifestyle/pregnancy-calculator.html', title: 'Pregnancy Calculator', desc: 'Pregnancy timeline & due date'},
+                {href: 'Health & Lifestyle/due-date-calculator.html', title: 'Due Date Calculator', desc: 'Calculate estimated due date'},
+                {href: 'Health & Lifestyle/pregnancy-weight-gain-calculator.html', title: 'Pregnancy Weight Gain', desc: 'Recommended pregnancy weight gain'},
+                {href: 'Health & Lifestyle/ovulation-calculator.html', title: 'Ovulation Calculator', desc: 'Estimate ovulation window'},
+                {href: 'Health & Lifestyle/conception-calculator.html', title: 'Conception Calculator', desc: 'Fertility timing tools'},
+                {href: 'Health & Lifestyle/period-calculator.html', title: 'Period Calculator', desc: 'Menstrual cycle tracking'},
+                {href: 'Health & Lifestyle/macro-calculator.html', title: 'Macro Calculator', desc: 'Macros (protein/carbs/fat) breakdown'},
+                {href: 'Health & Lifestyle/protein-calculator.html', title: 'Protein Calculator', desc: 'Daily protein needs'},
+                {href: 'Health & Lifestyle/carbohydrate-calculator.html', title: 'Carbohydrate Calculator', desc: 'Daily carbs estimate'},
+                {href: 'Health & Lifestyle/fat-intake-calculator.html', title: 'Fat Intake Calculator', desc: 'Daily fat intake estimate'},
+                {href: 'Health & Lifestyle/tdee-calculator.html', title: 'TDEE Calculator', desc: 'Total Daily Energy Expenditure'}
+            ];
+
+            const healthModal = document.getElementById('healthModal');
+            const healthContent = document.getElementById('healthContent');
+            const healthBackdrop = document.getElementById('healthBackdrop');
+            const healthClose = document.getElementById('healthClose');
+            const healthLink = document.getElementById('healthCategoryLink');
+
+            function createCard(tool){
+                const a = document.createElement('a');
+                a.href = tool.href;
+                a.className = 'block p-4 rounded-lg hover:shadow-md bg-gray-50 dark:bg-gray-900 border border-transparent hover:border-gray-200 dark:hover:border-gray-700';
+                a.innerHTML = `<h4 class="font-semibold text-gray-900 dark:text-gray-100">${tool.title}</h4><p class="text-sm text-gray-600 dark:text-gray-300">${tool.desc}</p>`;
+                return a;
+            }
+
+            function openHealthModal(){
+                healthContent.innerHTML = '';
+                HEALTH_TOOLS.forEach(t=> healthContent.appendChild(createCard(t)));
+                healthModal.classList.remove('hidden');
+                // small UX: focus first link
+                setTimeout(()=>{ const first = healthContent.querySelector('a'); if(first) first.focus(); }, 120);
+                // show transient sidebar badge to indicate an action
+                const badge = document.getElementById('sidebarSettingsBadge');
+                if(badge){ badge.style.display = 'inline-block'; setTimeout(()=> badge.style.display='none', 1800); }
+            }
+
+            function closeHealthModal(){ healthModal.classList.add('hidden'); }
+
+            if(healthLink) healthLink.addEventListener('click', function(e){ e.preventDefault(); openHealthModal(); });
+            const healthCardBtn = document.getElementById('healthCardBtn');
+            if(healthCardBtn) healthCardBtn.addEventListener('click', function(e){ e.preventDefault(); openHealthModal(); });
+            if(healthClose) healthClose.addEventListener('click', closeHealthModal);
+            if(healthBackdrop) healthBackdrop.addEventListener('click', closeHealthModal);
+
+            // close on ESC
+            document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !healthModal.classList.contains('hidden')) closeHealthModal(); });
+            
+            // Social Media tools list
+            const SOCIAL_MEDIA_TOOLS = [
+                {href: 'social-media/instagram-calculator.html', title: 'Instagram Growth Calculator', desc: 'Estimate Instagram follower growth'},
+                {href: 'social-media/twitter-calculator.html', title: 'Twitter Engagement Calculator', desc: 'Calculate Twitter engagement rate'},
+                {href: 'social-media/facebook-calculator.html', title: 'Facebook ROI Calculator', desc: 'Calculate Facebook ad return on investment'},
+                {href: 'social-media/youtube-calculator.html', title: 'YouTube Money Calculator', desc: 'Estimate YouTube earnings'},
+                {href: 'social-media/tiktok-calculator.html', title: 'TikTok Earnings Calculator', desc: 'Calculate TikTok earnings potential'},
+                {href: 'social-media/linkedin-calculator.html', title: 'LinkedIn Profile Score', desc: 'Analyze LinkedIn profile effectiveness'},
+                {href: 'social-media/social-reach-calculator.html', title: 'Social Media Reach Calculator', desc: 'Calculate combined social media reach'},
+                {href: 'social-media/post-timing-calculator.html', title: 'Best Post Time Calculator', desc: 'Find optimal posting times'},
+                {href: 'social-media/hashtag-effectiveness.html', title: 'Hashtag Effectiveness Tool', desc: 'Analyze hashtag performance'},
+                {href: 'social-media/content-calendar.html', title: 'Social Media Content Calendar', desc: 'Plan content scheduling'},
+                {href: 'social-media/viral-potential.html', title: 'Viral Content Potential', desc: 'Assess content virality potential'},
+                {href: 'social-media/influencer-collab.html', title: 'Influencer Collaboration ROI', desc: 'Calculate influencer partnership returns'},
+                {href: 'social-media/social-sentiment.html', title: 'Social Sentiment Analyzer', desc: 'Analyze brand sentiment'},
+                {href: 'social-media/competitor-analysis.html', title: 'Competitor Analysis Tool', desc: 'Compare social media performance'},
+                {href: 'social-media/social-conversion.html', title: 'Social to Conversion Calculator', desc: 'Calculate social media conversion rates'},
+                {href: 'social-media/ad-spend-calculator.html', title: 'Social Media Ad Spend Calculator', desc: 'Optimize advertising budget allocation'},
+                {href: 'social-media/content-ratio.html', title: 'Content Ratio Optimizer', desc: 'Optimize content type ratios'},
+                {href: 'social-media/follower-demographics.html', title: 'Follower Demographics Analyzer', desc: 'Analyze audience demographics'},
+                {href: 'social-media/social-campaign.html', title: 'Social Campaign Performance', desc: 'Track campaign effectiveness'},
+                {href: 'social-media/brand-mentions.html', title: 'Brand Mentions Tracker', desc: 'Track brand mentions across platforms'},
+                {href: 'social-media/social-audit.html', title: 'Social Media Audit Tool', desc: 'Comprehensive social media profile audit'},
+                {href: 'social-media/community-growth.html', title: 'Community Growth Tracker', desc: 'Track community growth metrics'},
+                {href: 'social-media/social-benchmark.html', title: 'Social Media Benchmark Tool', desc: 'Compare performance against benchmarks'},
+                {href: 'social-media/content-performance.html', title: 'Content Performance Analyzer', desc: 'Analyze top performing content'},
+                {href: 'social-media/social-crisis.html', title: 'Social Crisis Impact Calculator', desc: 'Measure crisis impact on social media'},
+                {href: 'social-media/social-value.html', title: 'Social Media Value Calculator', desc: 'Calculate overall social media value'},
+                {href: 'social-media/engagement-prediction.html', title: 'Engagement Predictor', desc: 'Predict content engagement'},
+                {href: 'social-media/social-kpi.html', title: 'Social Media KPI Dashboard', desc: 'Track key performance indicators'},
+                {href: 'social-media/social-budget.html', title: 'Social Media Budget Planner', desc: 'Plan social media budget allocation'},
+                {href: 'social-media/social-reporting.html', title: 'Social Media Reporting Tool', desc: 'Generate social media reports'},
+                {href: 'social-media/social-integration.html', title: 'Cross-Platform Integration', desc: 'Analyze cross-platform integration'},
+                {href: 'social-media/social-trends.html', title: 'Social Media Trend Analyzer', desc: 'Analyze emerging social trends'},
+                {href: 'social-media/social-influence.html', title: 'Social Influence Calculator', desc: 'Measure social influence metrics'},
+                {href: 'social-media/social-authenticity.html', title: 'Authenticity Checker', desc: 'Check content authenticity'},
+                {href: 'social-media/social-listening.html', title: 'Social Listening Tool', desc: 'Monitor social conversations'},
+                {href: 'social-media/social-roi.html', title: 'Social Media ROI Calculator', desc: 'Calculate overall social media return on investment'}
+            ];
+            
+            const socialMediaModal = document.getElementById('socialMediaModal');
+            const socialMediaContent = document.getElementById('socialMediaContent');
+            const socialMediaBackdrop = document.getElementById('socialMediaBackdrop');
+            const socialMediaClose = document.getElementById('socialMediaClose');
+            const socialMediaLink = document.getElementById('socialMediaCategoryLink');
+            
+            function createSocialMediaCard(tool){
+                const a = document.createElement('a');
+                a.href = tool.href;
+                a.className = 'block p-4 rounded-lg hover:shadow-md bg-gray-50 dark:bg-gray-900 border border-transparent hover:border-gray-200 dark:hover:border-gray-700';
+                a.innerHTML = `<h4 class="font-semibold text-gray-900 dark:text-gray-100">${tool.title}</h4><p class="text-sm text-gray-600 dark:text-gray-300">${tool.desc}</p>`;
+                return a;
+            }
+            
+            function populateSocialMediaCards(filter){
+                socialMediaContent.innerHTML = '';
+                const q = String(filter||'').trim().toLowerCase();
+                const matched = SOCIAL_MEDIA_TOOLS.filter(t => {
+                    if(!q) return true;
+                    const combined = (t.title + ' ' + t.desc).toLowerCase();
+                    return combined.includes(q) || t.href.toLowerCase().includes(q);
+                });
+                if(matched.length === 0){
+                    const no = document.createElement('div');
+                    no.className = 'col-span-full p-6 text-center text-gray-500';
+                    no.textContent = 'No calculators match your search.';
+                    socialMediaContent.appendChild(no);
+                } else {
+                    matched.forEach(t => socialMediaContent.appendChild(createSocialMediaCard(t)));
+                }
+            }
+
+            function openSocialMediaModal(){
+                populateSocialMediaCards();
+                socialMediaModal.classList.remove('hidden');
+                setTimeout(()=>{ const first = socialMediaContent.querySelector('a'); if(first) first.focus(); }, 120);
+                const badge = document.getElementById('sidebarSettingsBadge'); if(badge){ badge.style.display = 'inline-block'; setTimeout(()=> badge.style.display='none', 1800); }
+            }
+            
+            function closeSocialMediaModal(){ socialMediaModal.classList.add('hidden'); }
+            
+            if(socialMediaLink) socialMediaLink.addEventListener('click', function(e){ e.preventDefault(); openSocialMediaModal(); });
+            const socialMediaCardBtn = document.getElementById('socialMediaCardBtn');
+            if(socialMediaCardBtn) socialMediaCardBtn.addEventListener('click', function(e){ e.preventDefault(); openSocialMediaModal(); });
+            if(socialMediaClose) socialMediaClose.addEventListener('click', closeSocialMediaModal);
+            if(socialMediaBackdrop) socialMediaBackdrop.addEventListener('click', closeSocialMediaModal);
+            document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !socialMediaModal.classList.contains('hidden')) closeSocialMediaModal(); });
+
+            // social media modal smart search wiring
+            const socialMediaSearch = document.getElementById('socialMediaSearch');
+            if(socialMediaSearch){
+                socialMediaSearch.addEventListener('input', (e)=>{ populateSocialMediaCards(e.target.value); });
+                // clear on close
+                socialMediaClose.addEventListener('click', ()=>{ socialMediaSearch.value = ''; });
+                socialMediaBackdrop.addEventListener('click', ()=>{ socialMediaSearch.value = ''; });
+            }
+    });
+        </script>
+        <!-- Structured data for SEO (Organization, Website, SearchAction) -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                        {
+                            "@type": "Organization",
+                            "name": "Calculator Loop",
+                            "url": "https://www.calculatorloop.example/",
+                            "logo": "https://www.calculatorloop.example/assets/logo.png",
+                            "sameAs": [
+                                "https://www.facebook.com/",
+                                "https://twitter.com/",
+                                "https://www.linkedin.com/"
+                            ]
+                        },
+                        {
+                            "@type": "WebSite",
+                            "url": "https://www.calculatorloop.example/",
+                            "name": "Calculator Loop",
+                            "potentialAction": {
+                                "@type": "SearchAction",
+                                "target": "https://www.calculatorloop.example/search?q={search_term_string}",
+                                "query-input": "required name=search_term_string"
+                            }
+                        }
+            ]
+        }
+        </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+        :root {
+            --color-primary: #3b82f6;
+            --color-primary-light: #93c5fd;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            background-color: #f9fafb;
+        }
+        
+        .theme-blue {
+            --color-primary: #3b82f6;
+            --color-primary-light: #93c5fd;
+        }
+        
+        .theme-green {
+            --color-primary: #10b981;
+            --color-primary-light: #6ee7b7;
+        }
+        
+        .theme-purple {
+            --color-primary: #8b5cf6;
+            --color-primary-light: #c4b5fd;
+        }
+        
+        .theme-red {
+            --color-primary: #ef4444;
+            --color-primary-light: #fca5a5;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .theme-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .theme-dot:hover {
+            transform: scale(1.1);
+        }
+        
+        .theme-dot.active {
+            box-shadow: var(--glow);
+        }
+        
+        .sidebar {
+            transition: transform 0.3s ease;
+            z-index: 40;
+        }
+        
+        .calculator-form input, .calculator-form select {
+            transition: all 0.3s ease;
+        }
+        
+        .calculator-form input:focus, .calculator-form select:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+        }
+        
+        .result-card {
+            transition: all 0.3s ease;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .category-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .category-card:hover .category-icon {
+            transform: scale(1.1);
+        }
+        
+        .mobile-menu {
+            z-index: 50;
+        }
+        
+        .language-selector {
+            z-index: 30;
+        }
+        
+        .header-shadow {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dark .header-shadow {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            font-weight: 500;
+        }
+        
+        .tool-button {
+            transition: all 0.2s ease;
+        }
+        
+        .tool-button:hover {
+            transform: translateY(-2px);
+            background-color: rgba(var(--color-primary-rgb), 0.1);
+        }
+        
+        .profile-dropdown {
+            min-width: 220px;
+        }
+        
+        /* Enhanced Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .calculator-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .theme-dot {
+                width: 36px;
+                height: 36px;
+            }
+
+            .profile-section {
+                display: none;
+            }
+
+            .mobile-profile {
+                display: block;
+            }
+
+            /* Mobile-specific improvements */
+            .calculator-form input,
+            .calculator-form select {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 1rem;
+            }
+
+            .btn-primary {
+                min-height: 48px; /* Better touch targets */
+                font-size: 1.1rem;
+            }
+
+            .category-card {
+                margin-bottom: 1rem;
+            }
+
+            /* Better modal experience on mobile */
+            .modal-content {
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+
+            /* Improved spacing for mobile */
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            /* Better header spacing on mobile */
+            header .flex {
+                padding: 0.5rem 1rem;
+            }
+
+            /* Mobile search improvements */
+            #mobileSearchBar input {
+                font-size: 16px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-profile {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.75rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-container {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        /* Mobile bottom settings bar: show on small screens only */
+        #mobileSettingsBar { display: none; }
+        @media (max-width: 768px) {
+            /* hide header language/currency/dark controls for cleaner header */
+            #languageToggle, #currencyToggle, #darkModeToggle, #darkModeToggle2 { display: none !important; }
+            /* show mobile bottom bar */
+            #mobileSettingsBar { display: flex; }
+            #mobileSettingsBar .btn { flex: 1; }
+            /* mobile dropdowns should be fixed and centered */
+            .mobile-dropdown { position: fixed; left: 12px; right: 12px; bottom: 64px; max-height: 46vh; overflow:auto; z-index:60; border-radius: 12px; }
+        }
+        /* Sidebar floating settings button */
+        .sidebar-settings-btn {
+            position: absolute;
+            bottom: 18px;
+            left: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: white;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+            border: 2px solid rgba(255,255,255,0.06);
+            z-index: 45;
+            transition: transform .15s ease, box-shadow .15s ease;
+            font-size: 16px;
+        }
+        .sidebar-settings-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
+        .sidebar-settings-badge { position: absolute; right: -6px; top: -6px; background: #10b981; color: #fff; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; box-shadow: 0 3px 8px rgba(0,0,0,0.22); }
+    /* keep inside sidebar so it moves with it */
+        /* sidebar popup small style */
+        .sidebar-popup { display: none; }
+        .mobile-dropdown.hidden { display: none; }
+        .mobile-dropdown { display: block; }
+    </style>
+</head>
+<body class="theme-blue bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white dark:bg-gray-800 header-shadow">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Menu Button -->
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="mr-3 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 lg:hidden">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="text-2xl font-bold text-primary-blue flex items-center">
+                        <i class="fas fa-calculator mr-2 text-blue-500"></i>
+                        <span>Calculator<span class="text-primary-blue"> Loop</span></span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="font-medium hover:text-primary-blue transition-colors">Home</a>
+                    <a href="#" class="font-medium hover:text-primary-blue transition-colors">Categories</a>
+                    <a href="#" class="font-medium hover:text-primary-blue transition-colors">All Calculators</a>
+                    <a href="#" class="font-medium hover:text-primary-blue transition-colors">About</a>
+                    <a href="#" class="font-medium hover:text-primary-blue transition-colors">Contact</a>
+                </nav>
+                
+                <!-- Right Section -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                <!-- Math & Science category modal -->
+                <div id="mathModal" class="fixed inset-0 z-50 hidden items-end md:items-center justify-center" aria-hidden="true" role="dialog" aria-modal="true">
+                    <div id="mathBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+                    <div class="relative w-full md:max-w-3xl mx-auto p-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                            <div class="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">Math & Science Tools</h3>
+                                <button id="mathClose" class="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="Close list"><i class="fas fa-times"></i></button>
+                            </div>
+                            <div id="mathContent" class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[60vh] overflow-auto">
+                                <!-- populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Media category modal -->
+                    <div id="socialMediaModal" class="fixed inset-0 z-50 hidden items-end md:items-center justify-center" aria-hidden="true" role="dialog" aria-modal="true">
+                        <div id="socialMediaBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+                        <div class="relative w-full md:max-w-3xl mx-auto p-6">
+                            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                                <div class="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700">
+                                    <div class="flex items-center w-full space-x-4">
+                                        <div class="flex-1">
+                                            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">Social Media Tools</h3>
+                                            <div class="text-sm text-gray-400">Select a tool or search to find the calculator you need</div>
+                                        </div>
+                                        <div class="flex-1 px-4">
+                                            <div class="relative">
+                                                <input id="socialMediaSearch" type="search" placeholder="Search calculators (name, description) ..." class="w-full p-3 pr-10 rounded-lg border border-gray-800 bg-gray-800 text-sm text-gray-200" />
+                                                <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <button id="socialMediaClose" class="p-2 rounded-md hover:bg-gray-800" aria-label="Close list">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="socialMediaContent" class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[60vh] overflow-auto">
+                                    <!-- populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                <!-- Footer -->
+                                <i class="fas fa-search text-gray-500 mr-2" aria-hidden="true"></i>
+                                <input id="siteSearch" type="search" placeholder="Search calculators..." class="bg-transparent border-none focus:outline-none w-40 placeholder-gray-500" aria-label="Search calculators">
+                            </div>
+                    
+                    <!-- Language -->
+                    <div class="relative language-selector">
+                        <button id="languageToggle" class="flex items-center text-sm px-3 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-globe mr-1"></i> EN
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        
+                        <div id="languageDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-lg shadow-lg py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                            <div class="px-3 py-2">
+                                <input id="languageSearch" placeholder="Search language..." class="w-full p-2 border rounded bg-white dark:bg-gray-700 text-sm" />
+                            </div>
+                            <div id="languageList" class="max-h-56 overflow-auto"></div>
+                        </div>
+
+                        <!-- Currency selector -->
+                        <button id="currencyToggle" class="ml-2 flex items-center text-sm px-3 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">USD <i class="fas fa-chevron-down ml-2 text-xs"></i></button>
+                        <div id="currencyDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-lg shadow-lg py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                            <div class="px-3 py-2">
+                                <input id="currencySearch" placeholder="Search currency or ISO code..." class="w-full p-2 border rounded bg-white dark:bg-gray-700 text-sm" />
+                            </div>
+                            <div id="currencyList" class="max-h-56 overflow-auto"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Section -->
+                    <div class="profile-section relative">
+                        <button id="profileToggle" class="flex items-center space-x-2 p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold">A</div>
+                        </button>
+                        
+                        <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-lg shadow-lg py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 profile-dropdown">
+                            <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold text-xl">A</div>
+                                    <div>
+                                        <div class="font-bold">Alex Johnson</div>
+                                        <div class="text-sm text-gray-500">alex@example.com</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="py-2">
+                                <a href="#" class="flex items-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fas fa-user mr-3 text-gray-500"></i>
+                                    <span>Profile</span>
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fas fa-cog mr-3 text-gray-500"></i>
+                                    <span>Settings</span>
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fas fa-history mr-3 text-gray-500"></i>
+                                    <span>Calculation History</span>
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                    <i class="fas fa-star mr-3 text-gray-500"></i>
+                                    <span>Favorites</span>
+                                </a>
+                            </div>
+                            
+                            <div class="py-2 border-t border-gray-200 dark:border-gray-700">
+                                <a href="#" class="flex items-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-red-500">
+                                    <i class="fas fa-sign-out-alt mr-3"></i>
+                                    <span>Sign Out</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    
+                    <!-- Mobile Search Button -->
+                    <button id="mobileSearchButton" class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Search Bar -->
+                    <div id="mobileSearchBar" class="hidden mt-3 mb-2">
+                <div class="flex items-center bg-gray-100 dark:bg-gray-700 rounded-full px-3 py-2 transition-all duration-300">
+                    <i class="fas fa-search text-gray-500 mr-2" aria-hidden="true"></i>
+                    <input id="mobileSiteSearch" type="search" placeholder="Search calculators..." class="bg-transparent border-none focus:outline-none w-full placeholder-gray-500" aria-label="Search calculators">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar fixed top-16 left-0 h-[calc(100vh-4rem)] w-64 bg-white dark:bg-gray-800 overflow-y-auto border-r border-gray-200 dark:border-gray-700 transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300">
+            <div class="p-4">
+                <h2 class="text-xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-th-large mr-2 text-primary-blue"></i>
+                    <span>Categories</span>
+                </h2>
+                
+                <div class="space-y-1">
+                     <a href="#" id="financeCategoryLink" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]" role="button" aria-haspopup="dialog" aria-controls="financeModal">
+                         <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-chart-line text-blue-600 dark:text-blue-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Finance & Business</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+
+                     <a href="#" id="healthCategoryLink" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]">
+                         <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-heartbeat text-red-600 dark:text-red-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Health & Lifestyle</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+
+                     <a href="#" id="mathCategoryLink" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]" role="button" aria-haspopup="dialog" aria-controls="mathModal">
+                         <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-square-root-alt text-purple-600 dark:text-purple-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Math & Science</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+
+                     <a href="date-time/index.html" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]">
+                         <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-calendar-alt text-green-600 dark:text-green-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Date & Time</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+
+                     <a href="home-utility/index.html" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]">
+                         <div class="w-10 h-10 rounded-lg bg-yellow-100 dark:bg-yellow-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-home text-yellow-600 dark:text-yellow-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Home & Utility</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+
+                     <a href="travel-transport/index.html" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]">
+                         <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-plane text-indigo-600 dark:text-indigo-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Travel & Transport</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+
+                     <a href="everyday-fun/index.html" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]">
+                         <div class="w-10 h-10 rounded-lg bg-pink-100 dark:bg-pink-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-gamepad text-pink-600 dark:text-pink-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Everyday & Fun</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+
+                     <a href="#" id="socialMediaCategoryLink" class="flex items-center px-4 py-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group active:scale-95 min-h-[48px]">
+                         <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-900 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                             <i class="fas fa-hashtag text-sky-600 dark:text-sky-400 text-lg"></i>
+                         </div>
+                         <span class="font-medium">Social Media</span>
+                         <i class="fas fa-chevron-right ml-auto text-gray-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                     </a>
+                 </div>
+                
+                <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    <h3 class="text-sm font-semibold uppercase text-gray-500 mb-4">Popular Tools</h3>
+                    <div class="space-y-3">
+                        <a href="#" class="flex items-center p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900 flex items-center justify-center mr-3">
+                                <i class="fas fa-percentage text-blue-500"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium">Percentage Calculator</div>
+                                <div class="text-xs text-gray-500">Finance</div>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="flex items-center p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900 flex items-center justify-center mr-3">
+                                <i class="fas fa-weight text-green-500"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium">BMI Calculator</div>
+                                <div class="text-xs text-gray-500">Health</div>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="flex items-center p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900 flex items-center justify-center mr-3">
+                                <i class="fas fa-ruler-combined text-purple-500"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium">Unit Converter</div>
+                                <div class="text-xs text-gray-500">Utility</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Profile Section -->
+            <div class="mobile-profile mt-auto border-t border-gray-200 dark:border-gray-700 p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">A</div>
+                        <div>
+                            <div class="font-semibold text-gray-800 dark:text-white">Alex Johnson</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 flex items-center">
+                                <i class="fas fa-crown mr-1 text-yellow-500"></i>
+                                Premium Member
+                            </div>
+                        </div>
+                    </div>
+                    <button class="p-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center">
+                        <i class="fas fa-cog text-gray-500 dark:text-gray-400"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="py-3 bg-gray-100 dark:bg-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors flex items-center justify-center min-h-[44px]">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Login
+                    </button>
+                    <button class="py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl text-sm font-semibold hover:from-blue-600 hover:to-purple-600 transition-all duration-200 transform hover:scale-105 shadow-md flex items-center justify-center min-h-[44px]">
+                        <i class="fas fa-user-plus mr-2"></i> Sign Up
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex flex-col items-center justify-center min-h-[48px]" title="Favorites">
+                            <i class="fas fa-heart text-red-500 mb-1"></i>
+                            <span class="text-xs font-medium">Favorites</span>
+                        </button>
+                        <button class="p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex flex-col items-center justify-center min-h-[48px]" title="History">
+                            <i class="fas fa-history text-blue-500 mb-1"></i>
+                            <span class="text-xs font-medium">History</span>
+                        </button>
+                        <button class="p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex flex-col items-center justify-center min-h-[48px]" title="Settings">
+                            <i class="fas fa-cog text-gray-500 mb-1"></i>
+                            <span class="text-xs font-medium">Settings</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Floating settings button inside sidebar (bottom-left) -->
+            <button id="sidebarSettingsFloat" class="sidebar-settings-btn" title="Settings" aria-label="Open settings">
+                <i class="fas fa-cog"></i>
+                <span id="sidebarSettingsBadge" class="sidebar-settings-badge" style="display:none;">✓</span>
+            </button>
+            <!-- Compact settings popup moved into the sidebar (contains language, currency and theme) -->
+            <div id="mobileSettingsPopup" class="mobile-dropdown hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-3 sidebar-popup" style="position:absolute; left:64px; bottom:20px; width:220px; z-index:46;">
+                <div class="grid grid-cols-3 gap-2">
+                    <button id="mobileLangBtn" class="flex flex-col items-center justify-center p-2 rounded-lg bg-gray-50 dark:bg-gray-900" aria-label="Language">
+                        <i class="fas fa-globe mb-1"></i>
+                        <small id="mobileLangLabel">EN</small>
+                    </button>
+                    <button id="mobileCurrBtn" class="flex flex-col items-center justify-center p-2 rounded-lg bg-gray-50 dark:bg-gray-900" aria-label="Currency">
+                        <i class="fas fa-money-bill-wave mb-1"></i>
+                        <small id="mobileCurrLabel">USD</small>
+                    </button>
+                    <button id="mobileDarkBtn" class="flex flex-col items-center justify-center p-2 rounded-lg bg-gray-50 dark:bg-gray-900" aria-label="Theme">
+                        <i class="fas fa-moon mb-1"></i>
+                        <small>Theme</small>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1">
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden gradient-bg py-20 md:py-32 text-white">
+                <!-- Animated background elements -->
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-10 left-10 w-20 h-20 bg-white rounded-full animate-pulse"></div>
+                    <div class="absolute top-20 right-20 w-16 h-16 bg-blue-200 rounded-full animate-bounce"></div>
+                    <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-green-200 rounded-full animate-ping"></div>
+                    <div class="absolute bottom-10 right-10 w-24 h-24 bg-purple-200 rounded-full animate-pulse"></div>
+                </div>
+
+                <div class="container mx-auto px-4 text-center relative z-10">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="floating-element inline-block mb-8 transform hover:scale-110 transition-transform duration-300">
+                            <div class="bg-white/25 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-white/20">
+                                <i class="fas fa-calculator text-5xl text-white drop-shadow-lg"></i>
+                            </div>
+                        </div>
+                        <h1 class="hero-title text-4xl md:text-6xl font-extrabold mb-6 animate-fade-in bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent">
+                            📱 All-in-One Calculator Hub
+                        </h1>
+                        <p class="text-xl md:text-2xl mb-10 opacity-95 animate-fade-in font-light leading-relaxed">
+                            200+ Specialized Calculators in 8 Categories • Fast • Accurate • Mobile-Friendly
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in">
+                            <button class="btn-primary text-white font-bold py-4 px-10 rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group">
+                                <span>Explore Calculators</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                            <button class="bg-white/20 backdrop-blur-sm text-white font-semibold py-4 px-8 rounded-full border border-white/30 hover:bg-white/30 transition-all duration-300">
+                                <i class="fas fa-play-circle mr-2"></i> Watch Demo
+                            </button>
+                        </div>
+
+                        <!-- Trust indicators -->
+                        <div class="mt-12 flex flex-wrap justify-center items-center gap-6 text-sm opacity-80">
+                            <div class="flex items-center">
+                                <i class="fas fa-shield-alt mr-2 text-green-300"></i>
+                                <span>Secure & Private</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-mobile-alt mr-2 text-blue-300"></i>
+                                <span>Mobile Optimized</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2 text-purple-300"></i>
+                                <span>Instant Results</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800">
+                <div class="container mx-auto px-4">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-gray-800 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+                            Popular Categories
+                        </h2>
+                        <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Discover our collection of specialized calculators for every need • Fast • Accurate • Easy to Use
+                        </p>
+                    </div>
+
+                    <div class="category-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+                        <!-- Finance Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <!-- Gradient overlay on hover -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                            <!-- Top accent bar -->
+                            <div class="h-1 bg-gradient-to-r from-blue-500 to-blue-600"></div>
+
+                            <div class="relative p-6">
+                                <!-- Icon with enhanced styling -->
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-chart-line text-3xl text-blue-600 dark:text-blue-400"></i>
+                                </div>
+
+                                <!-- Title with better typography -->
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    Finance & Business
+                                </h3>
+
+                                <!-- Description -->
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                                    32 specialized calculators for loans, investments, taxes, and more
+                                </p>
+
+                                <!-- Enhanced button -->
+                                <button id="socialMediaCardBtn" class="group/btn bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Finance Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </button>
+
+                                <!-- Tooltip -->
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore finance tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Health Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <!-- Gradient overlay on hover -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                            <!-- Top accent bar -->
+                            <div class="h-1 bg-gradient-to-r from-green-500 to-emerald-600"></div>
+
+                            <div class="relative p-6">
+                                <!-- Icon with enhanced styling -->
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-green-100 to-emerald-200 dark:from-green-900 dark:to-emerald-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-heartbeat text-3xl text-green-600 dark:text-green-400 animate-pulse"></i>
+                                </div>
+
+                                <!-- Title with better typography -->
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                                    Health & Lifestyle
+                                </h3>
+
+                                <!-- Description -->
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                                    28 calculators for fitness, nutrition, health metrics, and wellness
+                                </p>
+
+                                <!-- Enhanced button -->
+                                <button id="healthCardBtn" class="group/btn bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Health Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </button>
+
+                                <!-- Tooltip -->
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore health tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Math Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <!-- Gradient overlay on hover -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                            <!-- Top accent bar -->
+                            <div class="h-1 bg-gradient-to-r from-purple-500 to-indigo-600"></div>
+
+                            <div class="relative p-6">
+                                <!-- Icon with enhanced styling -->
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-100 to-indigo-200 dark:from-purple-900 dark:to-indigo-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-square-root-alt text-3xl text-purple-600 dark:text-purple-400"></i>
+                                </div>
+
+                                <!-- Title with better typography -->
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                                    Math & Science
+                                </h3>
+
+                                <!-- Description -->
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                                    45 calculators for algebra, geometry, physics, and scientific calculations
+                                </p>
+
+                                <!-- Enhanced button -->
+                                <button id="mathCardBtn" class="group/btn bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-purple-600 hover:to-indigo-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Math Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </button>
+
+                                <!-- Tooltip -->
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore math tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date & Time Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <div class="absolute inset-0 bg-gradient-to-br from-teal-500/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="h-1 bg-gradient-to-r from-teal-500 to-cyan-600"></div>
+                            <div class="relative p-6">
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-100 to-cyan-200 dark:from-teal-900 dark:to-cyan-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-calendar-alt text-3xl text-teal-600 dark:text-teal-400"></i>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">Date & Time</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">Time calculators, date difference, age calculator, and timezone tools</p>
+                                <a href="date-time/index.html" class="group/btn bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-teal-600 hover:to-cyan-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Date & Time Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </a>
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore time tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Home & Utility Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="h-1 bg-gradient-to-r from-amber-500 to-orange-600"></div>
+                            <div class="relative p-6">
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-200 dark:from-amber-900 dark:to-orange-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-home text-3xl text-amber-600 dark:text-amber-400"></i>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Home & Utility</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">Home improvement, utility bill calculators, and household tools</p>
+                                <a href="home-utility/index.html" class="group/btn bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-amber-600 hover:to-orange-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Home Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </a>
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore home tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Travel & Transport Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="h-1 bg-gradient-to-r from-indigo-500 to-blue-600"></div>
+                            <div class="relative p-6">
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-100 to-blue-200 dark:from-indigo-900 dark:to-blue-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-plane text-3xl text-indigo-600 dark:text-indigo-400"></i>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Travel & Transport</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">Fuel cost, trip planning, and transportation calculators</p>
+                                <a href="travel-transport/index.html" class="group/btn bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-indigo-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Travel Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </a>
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore travel tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Everyday & Fun Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <div class="absolute inset-0 bg-gradient-to-br from-pink-500/10 to-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="h-1 bg-gradient-to-r from-pink-500 to-rose-600"></div>
+                            <div class="relative p-6">
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-200 dark:from-pink-900 dark:to-rose-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-gamepad text-3xl text-pink-600 dark:text-pink-400"></i>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Everyday & Fun</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">Fun calculators, games, and everyday life tools</p>
+                                <a href="everyday-fun/index.html" class="group/btn bg-gradient-to-r from-pink-500 to-rose-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-pink-600 hover:to-rose-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Fun Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </a>
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore fun tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Card -->
+                        <div class="category-card group relative bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl dark:shadow-soft-dark transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 dark:border-gray-600">
+                            <div class="absolute inset-0 bg-gradient-to-br from-sky-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="h-1 bg-gradient-to-r from-sky-500 to-blue-600"></div>
+                            <div class="relative p-6">
+                                <div class="category-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-100 to-blue-200 dark:from-sky-900 dark:to-blue-800 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                                    <i class="fas fa-hashtag text-3xl text-sky-600 dark:text-sky-400"></i>
+                                </div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-800 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Social Media</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">Social media analytics, engagement, and growth calculators</p>
+                                <button id="financeCardBtn" class="group/btn bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-sky-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg flex items-center justify-center w-full" title="Explore Social Media Calculators">
+                                    <span>View Calculators</span>
+                                    <i class="fas fa-arrow-right ml-2 text-sm group-hover/btn:translate-x-1 transition-transform"></i>
+                                </button>
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+                                    Click to explore social tools
+                                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calculator Example Section -->
+            <section class="py-16">
+                <div class="container mx-auto px-4">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="text-3xl font-bold mb-4">Featured Calculator</h2>
+                        <p class="text-gray-600 dark:text-gray-300">Try our popular BMI calculator to assess your health metrics</p>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-soft dark:shadow-soft-dark overflow-hidden">
+                        <!-- Tabs -->
+                        <div class="flex border-b border-gray-200 dark:border-gray-700">
+                            <button class="tab-active py-4 px-6 text-sm font-medium">BMI Calculator</button>
+                            <button class="py-4 px-6 text-sm font-medium text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">Loan Calculator</button>
+                            <button class="py-4 px-6 text-sm font-medium text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">Calorie Counter</button>
+                            <button class="py-4 px-6 text-sm font-medium text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">Unit Converter</button>
+                        </div>
+                        
+                        <div class="calculator-section grid grid-cols-1 lg:grid-cols-2 gap-8 p-6">
+                            <!-- Input Form -->
+                            <div class="calculator-form">
+                                <!-- Height Input -->
+                                <div class="mb-6">
+                                    <label for="heightFeet" class="block text-gray-700 dark:text-gray-300 mb-3 font-semibold flex items-center">
+                                        <i class="fas fa-ruler-vertical mr-2 text-blue-500"></i>
+                                        Height
+                                        <span class="ml-2 text-xs bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 px-2 py-1 rounded-full">Required</span>
+                                    </label>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div class="relative">
+                                            <input id="heightFeet" type="number" min="0" max="8" step="1" class="w-full p-4 border-2 border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 transition-all" placeholder="Feet" value="5" aria-label="Height in feet" required>
+                                            <span class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">ft</span>
+                                        </div>
+                                        <div class="relative">
+                                            <input id="heightInches" type="number" min="0" max="11" step="0.1" class="w-full p-4 border-2 border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 transition-all" placeholder="Inches" value="9" aria-label="Height in inches" required>
+                                            <span class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">in</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2 flex items-center">
+                                        <i class="fas fa-info-circle mr-1"></i>
+                                        Enter your height in feet and inches
+                                    </p>
+                                </div>
+
+                                <!-- Weight Input -->
+                                <div class="mb-6">
+                                    <label for="weightValue" class="block text-gray-700 dark:text-gray-300 mb-3 font-semibold flex items-center">
+                                        <i class="fas fa-weight mr-2 text-green-500"></i>
+                                        Weight
+                                        <span class="ml-2 text-xs bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 px-2 py-1 rounded-full">Required</span>
+                                    </label>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div class="relative">
+                                            <input id="weightValue" type="number" min="0" max="1000" step="0.1" class="w-full p-4 border-2 border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 focus:border-green-500 focus:ring-2 focus:ring-green-200 dark:focus:ring-green-800 transition-all" placeholder="Weight" value="160" aria-label="Weight value" required>
+                                            <span id="weightUnitDisplay" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">lbs</span>
+                                        </div>
+                                        <div class="relative">
+                                            <select id="weightUnit" class="w-full p-4 border-2 border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 focus:border-green-500 focus:ring-2 focus:ring-green-200 dark:focus:ring-green-800 transition-all appearance-none" aria-label="Weight unit" onchange="updateWeightUnit()">
+                                                <option value="lbs">Pounds (lbs)</option>
+                                                <option value="kg">Kilograms (kg)</option>
+                                            </select>
+                                            <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none">
+                                                <i class="fas fa-chevron-down text-gray-400"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2 flex items-center">
+                                        <i class="fas fa-info-circle mr-1"></i>
+                                        Choose your preferred weight unit
+                                    </p>
+                                </div>
+
+                                <!-- Gender Selection -->
+                                <div class="mb-6">
+                                    <label class="block text-gray-700 dark:text-gray-300 mb-3 font-semibold flex items-center">
+                                        <i class="fas fa-venus-mars mr-2 text-purple-500"></i>
+                                        Gender
+                                        <span class="ml-2 text-xs bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-400 px-2 py-1 rounded-full">Optional</span>
+                                    </label>
+                                    <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Gender">
+                                        <button id="genderMale" data-gender="male" class="gender-btn flex items-center justify-center py-4 px-4 rounded-xl bg-blue-500 text-white font-semibold transition-all duration-200 hover:bg-blue-600 focus:ring-2 focus:ring-blue-300 active:scale-95" aria-pressed="true">
+                                            <i class="fas fa-mars mr-2 text-lg"></i>
+                                            <span>Male</span>
+                                        </button>
+                                        <button id="genderFemale" data-gender="female" class="gender-btn flex items-center justify-center py-4 px-4 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold transition-all duration-200 hover:bg-gray-200 dark:hover:bg-gray-600 focus:ring-2 focus:ring-gray-300 active:scale-95" aria-pressed="false">
+                                            <i class="fas fa-venus mr-2 text-lg"></i>
+                                            <span>Female</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Age Input -->
+                                <div class="mb-8">
+                                    <label for="age" class="block text-gray-700 dark:text-gray-300 mb-3 font-semibold flex items-center">
+                                        <i class="fas fa-birthday-cake mr-2 text-pink-500"></i>
+                                        Age
+                                        <span class="ml-2 text-xs bg-pink-100 dark:bg-pink-900 text-pink-600 dark:text-pink-400 px-2 py-1 rounded-full">Optional</span>
+                                    </label>
+                                    <input id="age" type="number" min="0" max="120" step="1" class="w-full p-4 border-2 border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 dark:focus:ring-pink-800 transition-all" placeholder="Enter your age" value="32" aria-label="Age in years">
+                                    <p class="text-xs text-gray-500 mt-2 flex items-center">
+                                        <i class="fas fa-info-circle mr-1"></i>
+                                        Age helps provide more accurate recommendations
+                                    </p>
+                                </div>
+
+                                <!-- Calculate Button -->
+                                <button id="calculateBmi" class="btn-primary w-full py-4 text-white font-bold rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-105 focus:ring-2 focus:ring-blue-300 active:scale-95 shadow-lg hover:shadow-xl" aria-label="Calculate BMI">
+                                    <i class="fas fa-calculator mr-2"></i>
+                                    <span id="calculateBtnText">Calculate BMI</span>
+                                    <div id="loadingSpinner" class="hidden ml-2">
+                                        <div class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
+                                    </div>
+                                </button>
+
+                                <!-- Error Messages -->
+                                <div id="errorMessages" class="mt-4 hidden">
+                                    <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                                            <span class="text-red-700 dark:text-red-400 text-sm font-medium">Please check your inputs:</span>
+                                        </div>
+                                        <ul id="errorList" class="mt-2 text-sm text-red-600 dark:text-red-300 list-disc list-inside"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Results -->
+                            <div class="result-card bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-2xl p-6 shadow-soft dark:shadow-soft-dark">
+                                <div class="flex justify-between items-center mb-6">
+                                    <h3 class="text-xl font-bold">Your Results</h3>
+                                    <div class="flex space-x-2">
+                                        <button class="tool-button p-2 rounded-lg bg-white dark:bg-gray-600">
+                                            <i class="fas fa-redo-alt"></i>
+                                        </button>
+                                        <button class="tool-button p-2 rounded-lg bg-white dark:bg-gray-600">
+                                            <i class="fas fa-history"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-center mb-8">
+                                    <div class="relative">
+                                        <div id="bmiCircle" class="w-48 h-48 rounded-full border-8 border-blue-200 dark:border-gray-600 flex items-center justify-center" aria-live="polite">
+                                            <div class="text-center">
+                                                <div id="bmiValue" class="text-4xl font-bold">22.5</div>
+                                                <div class="text-sm text-gray-500 mt-1">BMI</div>
+                                            </div>
+                                        </div>
+                                        <div id="bmiBadge" class="absolute top-0 right-0 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Healthy</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mb-6">
+                                    <p id="bmiCategoryText" class="text-xl font-bold text-green-500 flex items-center justify-center">
+                                        <i class="fas fa-check-circle mr-2" aria-hidden="true"></i> Normal Weight
+                                    </p>
+                                    <p class="text-gray-600 dark:text-gray-300 mt-2">Your weight is within the normal range for your height</p>
+                                </div>
+                                
+                                <div class="space-y-4 mb-8">
+                                    <div class="flex justify-between py-2 border-b border-gray-200 dark:border-gray-700">
+                                        <span class="text-gray-600 dark:text-gray-300">BMI Category</span>
+                                        <span id="bmiCategory" class="font-medium">Normal (18.5 - 24.9)</span>
+                                    </div>
+                                    <div class="flex justify-between py-2 border-b border-gray-200 dark:border-gray-700">
+                                        <span class="text-gray-600 dark:text-gray-300">Ideal Weight</span>
+                                        <span id="idealWeight" class="font-medium">130 - 160 lbs</span>
+                                    </div>
+                                    <div class="flex justify-between py-2">
+                                        <span class="text-gray-600 dark:text-gray-300">Recommendation</span>
+                                        <span id="bmiRecommendation" class="font-medium text-green-500">Maintain weight</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex space-x-3">
+                                    <button class="flex-1 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center font-medium tool-button">
+                                        <i class="fas fa-copy mr-2"></i> Copy
+                                    </button>
+                                    <button class="flex-1 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center font-medium tool-button">
+                                        <i class="fas fa-share-alt mr-2"></i> Share
+                                    </button>
+                                    <button class="flex-1 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center font-medium tool-button">
+                                        <i class="fas fa-download mr-2"></i> Export
+                                    </button>
+                               </div>
+                               
+                               <!-- Social Media Sharing Buttons -->
+                               <div class="flex space-x-3 mt-4">
+                                   <button id="shareFacebook" class="flex-1 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center font-medium tool-button">
+                                       <i class="fab fa-facebook-f mr-2"></i> Facebook
+                                   </button>
+                                   <button id="shareTwitter" class="flex-1 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center font-medium tool-button">
+                                       <i class="fab fa-twitter mr-2"></i> Twitter
+                                   </button>
+                                   <button id="shareInstagram" class="flex-1 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center font-medium tool-button">
+                                       <i class="fab fa-instagram mr-2"></i> Instagram
+                                   </button>
+                                   <button id="shareLinkedIn" class="flex-1 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center font-medium tool-button">
+                                       <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
+                                   </button>
+                               </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Theme Switcher -->
+            <section class="py-16 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-4">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="text-3xl font-bold mb-4">Customize Your Experience</h2>
+                        <p class="text-gray-600 dark:text-gray-300">Choose a color theme that matches your style</p>
+                    </div>
+                    
+                    <div class="theme-container flex justify-center space-x-6">
+                        <div class="theme-dot bg-blue-500 active" data-theme="blue" title="Blue Theme">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div class="theme-dot bg-green-500" data-theme="green" title="Green Theme">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div class="theme-dot bg-purple-500" data-theme="purple" title="Purple Theme">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div class="theme-dot bg-red-500" data-theme="red" title="Red Theme">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button id="darkModeToggle2" class="inline-flex items-center px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg font-medium">
+                            <i class="fas fa-moon dark:hidden mr-2"></i>
+                            <i class="fas fa-sun hidden dark:block mr-2"></i>
+                            Toggle Dark Mode
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Health category modal -->
+    <div id="healthModal" class="fixed inset-0 z-50 hidden items-end md:items-center justify-center" aria-hidden="true" role="dialog" aria-modal="true">
+        <div id="healthBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="relative w-full md:max-w-3xl mx-auto p-6">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">Health & Lifestyle Tools</h3>
+                    <button id="healthClose" class="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="Close list"><i class="fas fa-times"></i></button>
+                </div>
+                <div id="healthContent" class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[60vh] overflow-auto">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                        <i class="fas fa-calculator mr-2 text-blue-500"></i>Calculator Loop
+                    </h3>
+                    <p class="mb-6">Your all-in-one calculator solution with 200+ specialized tools for every need. Accurate, fast, and completely free.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-400 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-red-600 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">Finance & Business</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Health & Lifestyle</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Math & Science</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Date & Time</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Home & Utility</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Developer Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-sm">
+                <p>© 2025 Calculator Loop. All rights reserved.</p>
+                <div class="mt-2 flex justify-center space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">GDPR</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Finance tools modal (inserted dynamically) -->
+    <div id="financeModal" class="fixed inset-0 z-50 hidden items-end md:items-center justify-center" aria-hidden="true" role="dialog" aria-modal="true">
+        <div id="financeBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="relative w-full md:max-w-4xl lg:max-w-7xl mx-auto p-6">
+            <div class="bg-gray-900 text-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-between p-6 border-b border-gray-800">
+                    <div class="flex items-center w-full space-x-4">
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold">Finance & Business Calculators</h3>
+                            <div class="text-sm text-gray-400">Select a tool or search to find the calculator you need</div>
+                        </div>
+                        <div class="flex-1 px-4">
+                            <div class="relative">
+                                <input id="financeSearch" type="search" placeholder="Search calculators (name, tag) ..." class="w-full p-3 pr-10 rounded-lg border border-gray-800 bg-gray-800 text-sm text-gray-200" />
+                                <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <button id="financeClose" class="p-2 rounded-md hover:bg-gray-800" aria-label="Close list">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 max-h-[72vh] overflow-auto">
+                    <div id="financeContent" class="grid grid-cols-1 gap-4">
+                        <!-- cards populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            const financeLink = document.getElementById('financeCategoryLink');
+            const modal = document.getElementById('financeModal');
+            const backdrop = document.getElementById('financeBackdrop');
+            const closeBtn = document.getElementById('financeClose');
+            const content = document.getElementById('financeContent');
+
+            const tools = [
+                { name: 'Mortgage Calculator', file: 'mortgage-calculator.html', tag: 'Mortgage' },
+                { name: 'Amortization Calculator', file: 'amortization-calculator.html', tag: 'Mortgage' },
+                { name: 'Mortgage Payoff Calculator', file: 'mortgage-payoff-calculator.html', tag: 'Mortgage' },
+                { name: 'House Affordability Calculator', file: 'house-affordability-calculator.html', tag: 'Mortgage' },
+                { name: 'Rent Calculator', file: 'rent-calculator.html', tag: 'Housing' },
+                { name: 'Debt-to-Income Ratio Calculator', file: 'dti-calculator.html', tag: 'Debt' },
+                { name: 'Real Estate Calculator', file: 'real-estate-calculator.html', tag: 'Real Estate' },
+                { name: 'Refinance Calculator', file: 'refinance-calculator.html', tag: 'Mortgage' },
+                { name: 'Rental Property Calculator', file: 'rental-property-calculator.html', tag: 'Real Estate' },
+                { name: 'APR Calculator', file: 'apr-calculator.html', tag: 'Rates' },
+                { name: 'FHA Loan Calculator', file: 'fha-loan-calculator.html', tag: 'Loan Types' },
+                { name: 'VA Mortgage Calculator', file: 'va-mortgage-calculator.html', tag: 'Loan Types' },
+                { name: 'Down Payment Calculator', file: 'down-payment-calculator.html', tag: 'Mortgage' },
+                { name: 'Rent vs. Buy Calculator', file: 'rent-vs-buy.html', tag: 'Compare' },
+                { name: 'Loan Calculator', file: 'loan-calculator.html', tag: 'Loans' },
+                { name: 'Payment Calculator', file: 'payment-calculator.html', tag: 'Loans' },
+                { name: 'Business Loan Calculator', file: 'business-loan-calculator.html', tag: 'Business' },
+                { name: 'Personal Loan Calculator', file: 'personal-loan-calculator.html', tag: 'Loans' },
+                { name: 'Student Loan Calculator', file: 'student-loan-calculator.html', tag: 'Loans' },
+                { name: 'Debt Consolidation Calculator', file: 'debt-consolidation-calculator.html', tag: 'Debt' },
+                { name: 'Debt Payoff Calculator', file: 'debt-payoff-calculator.html', tag: 'Debt' },
+                { name: 'Credit Card Payoff Calculator', file: 'credit-card-payoff.html', tag: 'Debt' },
+                { name: 'Boat Loan Calculator', file: 'boat-loan-calculator.html', tag: 'Vehicles' },
+                { name: 'Auto Loan Calculator', file: 'auto-loan-calculator.html', tag: 'Vehicles' },
+                { name: 'Auto Lease Calculator', file: 'auto-lease-calculator.html', tag: 'Vehicles' },
+                { name: 'Lease Calculator', file: 'lease-calculator.html', tag: 'Lease' },
+                { name: 'Compound Interest Calculator', file: 'compound-interest-calculator.html', tag: 'Investments' },
+                { name: 'Investment Calculator', file: 'investment-calculator.html', tag: 'Investments' },
+                { name: 'ROI Calculator', file: 'roi-calculator.html', tag: 'Investments' },
+                { name: 'IRR Calculator', file: 'irr-calculator.html', tag: 'Investments' },
+                { name: 'Future Value Calculator', file: 'future-value.html', tag: 'Investments' },
+                { name: 'Present Value Calculator', file: 'present-value.html', tag: 'Investments' },
+                { name: 'Bond Calculator', file: 'bond-calculator.html', tag: 'Investments' },
+                { name: 'CD Calculator', file: 'cd-calculator.html', tag: 'Investments' },
+                { name: 'Average Return Calculator', file: 'average-return.html', tag: 'Investments' },
+                { name: 'Payback Period Calculator', file: 'payback-period.html', tag: 'Investments' },
+                { name: 'Retirement Calculator', file: 'retirement-calculator.html', tag: 'Retirement' },
+                { name: '401K Calculator', file: '401k-calculator.html', tag: 'Retirement' },
+                { name: 'Pension Calculator', file: 'pension-calculator.html', tag: 'Retirement' },
+                { name: 'Social Security Calculator', file: 'social-security-calculator.html', tag: 'Retirement' },
+                { name: 'IRA Calculator', file: 'ira-calculator.html', tag: 'Retirement' },
+                { name: 'Roth IRA Calculator', file: 'roth-ira-calculator.html', tag: 'Retirement' },
+                { name: 'Annuity Calculator', file: 'annuity-calculator.html', tag: 'Retirement' },
+                { name: 'Annuity Payout Calculator', file: 'annuity-payout.html', tag: 'Retirement' },
+                { name: 'RMD Calculator', file: 'rmd-calculator.html', tag: 'Retirement' },
+                { name: 'Income Tax Calculator', file: 'income-tax-calculator.html', tag: 'Taxes' },
+                { name: 'Salary Calculator', file: 'salary-calculator.html', tag: 'Taxes' },
+                { name: 'Marriage Tax Calculator', file: 'marriage-tax-calculator.html', tag: 'Taxes' },
+                { name: 'Estate Tax Calculator', file: 'estate-tax-calculator.html', tag: 'Taxes' },
+                { name: 'Take-Home Pay Calculator', file: 'take-home-pay.html', tag: 'Taxes' },
+                { name: 'VAT Calculator', file: 'vat-calculator.html', tag: 'Taxes' },
+                { name: 'Sales Tax Calculator', file: 'sales-tax-calculator.html', tag: 'Taxes' }
+            ];
+
+            function createCard(t){
+                const a = document.createElement('a');
+                a.href = '#';
+                a.dataset.tool = t.file.replace('.html','');
+                a.className = 'block p-4 rounded-xl border border-gray-100 dark:border-gray-700 hover:shadow-md transition transform hover:-translate-y-1 bg-white dark:bg-gray-900';
+                a.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900 flex items-center justify-center text-blue-600 font-bold">${t.name.split(' ').map(s=>s[0]).slice(0,2).join('')}</div>
+                        <div>
+                            <div class="font-semibold text-gray-900 dark:text-gray-100">${translate(t.name)}</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">${translate(t.tag)}</div>
+                        </div>
+                    </div>
+                `;
+                a.addEventListener('click', (ev)=>{ ev.preventDefault(); renderTool(a.dataset.tool); });
+                return a;
+            }
+
+            function populateFinanceCards(filter){
+                content.innerHTML = '';
+                const q = String(filter||'').trim().toLowerCase();
+                const matched = tools.filter(t => {
+                    if(!q) return true;
+                    const combined = (t.name + ' ' + t.tag).toLowerCase();
+                    return combined.includes(q) || t.file.toLowerCase().includes(q);
+                });
+                if(matched.length === 0){
+                    const no = document.createElement('div');
+                    no.className = 'col-span-full p-6 text-center text-gray-500';
+                    no.textContent = 'No calculators match your search.';
+                    content.appendChild(no);
+                } else {
+                    matched.forEach(t => content.appendChild(createCard(t)));
+                }
+            }
+
+            function openModal(){
+                // show list
+                populateFinanceCards();
+                modal.classList.remove('hidden');
+                modal.setAttribute('aria-hidden','false');
+                closeBtn.focus();
+            }
+
+            function closeModal(){
+                modal.classList.add('hidden');
+                modal.setAttribute('aria-hidden','true');
+                financeLink.focus();
+            }
+
+            // translations (minimal starter: English + Hindi)
+            const translations = {
+                en: {
+                    'Loan amount': 'Loan amount', 'Annual interest rate (%)': 'Annual interest rate (%)', 'Term (years)': 'Term (years)', 'Calculate': 'Calculate',
+                    'Monthly payment': 'Monthly payment', 'Down payment': 'Down payment', 'Home price': 'Home price', 'Down payment (%)': 'Down payment (%)',
+                    'Amount': 'Amount', 'Tax rate (%)': 'Tax rate (%)', 'Estimate': 'Estimate', 'Back to list': 'Back to list'
+                },
+                hi: {
+                    'Loan amount': 'ऋण राशि', 'Annual interest rate (%)': 'वार्षिक ब्याज (%)', 'Term (years)': 'अवधि (साल)', 'Calculate': 'गणना करें',
+                    'Monthly payment': 'मासिक भुगतान', 'Down payment': 'डाउन पेमेंट', 'Home price': 'घर की कीमत', 'Down payment (%)': 'डाउन पेमेंट (%)',
+                    'Amount': 'राशि', 'Tax rate (%)': 'कर दर (%)', 'Estimate': 'अनुमान लगाएँ', 'Back to list': 'सूची पर वापस'
+                }
+            };
+
+            function tLabel(s){
+                const lang = window.__calcLang || 'en';
+                return (translations[lang] && translations[lang][s])? translations[lang][s] : s;
+            }
+
+            // currency formatting helper
+            function formatCurrency(value){
+                const curr = window.__calcCurrency || 'USD';
+                try {
+                    return new Intl.NumberFormat(window.__calcLocale || undefined, { style: 'currency', currency: curr, maximumFractionDigits: 2 }).format(Number(value));
+                } catch (e) {
+                    return Number(value).toLocaleString();
+                }
+            }
+
+            function translate(s){
+                const lang = window.__calcLang || 'en';
+                // try exact match, otherwise return original
+                if(translations[lang] && translations[lang][s]) return translations[lang][s];
+                return s;
+            }
+
+            function renderTool(key){
+                // find tool definition
+                const tool = tools.find(t => t.file.replace('.html','') === key);
+                if(!tool) return;
+                // build UI: header, form, result area, back button
+                content.innerHTML = '';
+                const header = document.createElement('div');
+                header.className = 'col-span-full mb-4 flex items-center justify-between';
+                header.innerHTML = `
+                    <div>
+                        <div class="text-lg font-bold">${tool.name}</div>
+                        <div class="text-sm text-gray-400">${tool.tag} • Interactive tool</div>
+                    </div>
+                    <div>
+                        <button id="backToList" class="px-3 py-2 rounded bg-gray-800 text-gray-200">Back to list</button>
+                    </div>
+                `;
+                content.appendChild(header);
+
+                const container = document.createElement('div');
+                container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 col-span-full items-start';
+
+                const formWrap = document.createElement('div');
+                formWrap.className = 'p-6 bg-gray-800 rounded-lg shadow-inner';
+
+                const resultWrap = document.createElement('div');
+                resultWrap.className = 'p-6 bg-gray-900 rounded-lg flex flex-col justify-center items-start';
+
+                // helper to create input rows
+                function row(label, id, type='number', val=''){
+                    const div = document.createElement('div');
+                    div.className = 'mb-3';
+                    div.innerHTML = `<label class="block text-sm text-gray-300 mb-1">${label}</label><input id="${id}" class="w-full p-3 border border-gray-700 rounded bg-gray-900 text-gray-200" type="${type}" value="${val}">`;
+                    return div;
+                }
+
+                // mapping of implementations by key prefix
+                if(key.startsWith('mortgage') || key==='loan-calculator' || key==='payment-calculator' || key==='auto-loan-calculator' || key==='personal-loan-calculator'){
+                    // loan style calculator
+                    formWrap.appendChild(row(tLabel('Loan amount'), 'f_amount', 'number', '200000'));
+                    formWrap.appendChild(row(tLabel('Annual interest rate (%)'), 'f_rate', 'number', '4'));
+                    formWrap.appendChild(row(tLabel('Term (years)'), 'f_years', 'number', '30'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = tLabel('Calculate');
+                    formWrap.appendChild(calcBtn);
+
+                    resultWrap.innerHTML = `<div class="text-sm text-gray-400 mb-2">${tLabel('Monthly payment')}</div><div id="f_output" class="text-4xl font-bold text-white">-</div>`;
+
+                    calcBtn.addEventListener('click', ()=>{
+                        const P = parseFloat(document.getElementById('f_amount').value)||0;
+                        const r = (parseFloat(document.getElementById('f_rate').value)||0)/100/12;
+                        const n = (parseFloat(document.getElementById('f_years').value)||0)*12;
+                        let payment = 0;
+                        if(r===0) payment = P/n; else payment = (P*r)/(1-Math.pow(1+r,-n));
+                        document.getElementById('f_output').textContent = payment? formatCurrency(payment):'-';
+                    });
+
+                } else if(key==='amortization-calculator'){
+                    formWrap.appendChild(row(tLabel('Loan amount'), 'f_amount', 'number', '200000'));
+                    formWrap.appendChild(row(tLabel('Annual interest rate (%)'), 'f_rate', 'number', '4'));
+                    formWrap.appendChild(row(tLabel('Term (years)'), 'f_years', 'number', '30'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Generate Schedule';
+                    formWrap.appendChild(calcBtn);
+
+                    resultWrap.innerHTML = `<div id="amort_table" class="text-sm text-gray-700 dark:text-gray-300"></div>`;
+            calcBtn.addEventListener('click', ()=>{
+                        const P = parseFloat(document.getElementById('f_amount').value)||0;
+                        const r = (parseFloat(document.getElementById('f_rate').value)||0)/100/12;
+                        const n = (parseFloat(document.getElementById('f_years').value)||0)*12;
+                        let payment = 0;
+                        if(r===0) payment = P/n; else payment = (P*r)/(1-Math.pow(1+r,-n));
+                        let bal = P;
+                        const rows = ['<table class="w-full text-sm"><thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>'];
+                        for(let i=1;i<=Math.min(n, 360);i++){
+                            const interest = bal * r;
+                            const principal = payment - interest;
+                            bal = bal - principal;
+                rows.push(`<tr><td>${i}</td><td>${formatCurrency(payment)}</td><td>${formatCurrency(principal)}</td><td>${formatCurrency(interest)}</td><td>${formatCurrency(Math.max(bal,0))}</td></tr>`);
+                        }
+                        rows.push('</tbody></table>');
+                        document.getElementById('amort_table').innerHTML = rows.join('');
+                    });
+
+                } else if(key==='dti-calculator'){
+                    formWrap.appendChild(row(tLabel('Monthly gross income')||'Monthly gross income', 'f_income', 'number', '5000'));
+                    formWrap.appendChild(row(tLabel('Total monthly debt payments')||'Total monthly debt payments', 'f_debt', 'number', '800'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Calculate DTI';
+                    formWrap.appendChild(calcBtn);
+                    resultWrap.innerHTML = `<div class="text-sm">DTI</div><div id="f_output" class="text-2xl font-bold">-</div>`;
+                    calcBtn.addEventListener('click', ()=>{
+                        const income = parseFloat(document.getElementById('f_income').value)||0;
+                        const debt = parseFloat(document.getElementById('f_debt').value)||0;
+                        const dti = income? (debt/income*100):0;
+                        document.getElementById('f_output').textContent = dti? dti.toFixed(1) + '%':'-';
+                    });
+
+                } else if(key==='down-payment-calculator'){
+                    formWrap.appendChild(row(tLabel('Home price')||'Home price', 'f_price', 'number', '300000'));
+                    formWrap.appendChild(row(tLabel('Down payment (%)')||'Down payment (%)', 'f_percent', 'number', '20'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Calculate Down Payment';
+                    formWrap.appendChild(calcBtn);
+                    resultWrap.innerHTML = `<div class="text-sm">Down payment</div><div id="f_output" class="text-2xl font-bold">-</div>`;
+                    calcBtn.addEventListener('click', ()=>{
+                        const price = parseFloat(document.getElementById('f_price').value)||0;
+                        const pct = parseFloat(document.getElementById('f_percent').value)||0;
+                        document.getElementById('f_output').textContent = formatCurrency((price * pct/100));
+                    });
+
+                } else if(key==='compound-interest-calculator' || key==='investment-calculator' || key==='future-value'){
+                    formWrap.appendChild(row(tLabel('Initial principal')||'Initial principal', 'f_p', 'number', '1000'));
+                    formWrap.appendChild(row(tLabel('Annual contribution')||'Annual contribution', 'f_contrib', 'number', '100'));
+                    formWrap.appendChild(row(tLabel('Annual rate (%)')||'Annual rate (%)', 'f_r', 'number', '5'));
+                    formWrap.appendChild(row(tLabel('Years')||'Years', 'f_n', 'number', '10'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Calculate FV';
+                    formWrap.appendChild(calcBtn);
+                    resultWrap.innerHTML = `<div class="text-sm">Future Value</div><div id="f_output" class="text-2xl font-bold">-</div>`;
+                    calcBtn.addEventListener('click', ()=>{
+                        const P = parseFloat(document.getElementById('f_p').value)||0;
+                        const A = parseFloat(document.getElementById('f_contrib').value)||0;
+                        const r = (parseFloat(document.getElementById('f_r').value)||0)/100;
+                        const n = parseFloat(document.getElementById('f_n').value)||0;
+                        // future value of series + principal
+                        let fv = P * Math.pow(1+r,n);
+                        if(r===0) fv += A * n; else fv += A * ( (Math.pow(1+r,n)-1)/r );
+                        document.getElementById('f_output').textContent = formatCurrency(fv);
+                    });
+
+                } else if(key==='roi-calculator' || key==='average-return' || key==='payback-period'){
+                    formWrap.appendChild(row('Initial investment', 'f_initial', 'number', '1000'));
+                    formWrap.appendChild(row('Final value', 'f_final', 'number', '1500'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Calculate ROI';
+                    formWrap.appendChild(calcBtn);
+                    resultWrap.innerHTML = `<div class="text-sm">ROI</div><div id="f_output" class="text-2xl font-bold">-</div>`;
+                    calcBtn.addEventListener('click', ()=>{
+                        const i = parseFloat(document.getElementById('f_initial').value)||0;
+                        const f = parseFloat(document.getElementById('f_final').value)||0;
+                        const roi = i? ((f-i)/i*100):0;
+                        document.getElementById('f_output').textContent = roi? roi.toFixed(2)+'%':'-';
+                    });
+
+                } else if(key==='vat-calculator' || key==='sales-tax-calculator'){
+                    formWrap.appendChild(row('Amount', 'f_amount', 'number', '100'));
+                    formWrap.appendChild(row('Tax rate (%)', 'f_rate', 'number', '18'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Calculate';
+                    formWrap.appendChild(calcBtn);
+                    resultWrap.innerHTML = `<div class="text-sm">Total</div><div id="f_output" class="text-2xl font-bold">-</div>`;
+                    calcBtn.addEventListener('click', ()=>{
+                        const amt = parseFloat(document.getElementById('f_amount').value)||0;
+                        const r = (parseFloat(document.getElementById('f_rate').value)||0)/100;
+                        document.getElementById('f_output').textContent = '$' + (amt*(1+r)).toFixed(2);
+                    });
+
+                } else if(key==='salary-calculator'){
+                    formWrap.appendChild(row('Hourly wage', 'f_hourly', 'number', '20'));
+                    formWrap.appendChild(row('Hours per week', 'f_hours', 'number', '40'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Calculate Annual Salary';
+                    formWrap.appendChild(calcBtn);
+                    resultWrap.innerHTML = `<div class="text-sm">Annual Salary</div><div id="f_output" class="text-2xl font-bold">-</div>`;
+                    calcBtn.addEventListener('click', ()=>{
+                        const h = parseFloat(document.getElementById('f_hourly').value)||0;
+                        const hrs = parseFloat(document.getElementById('f_hours').value)||0;
+                        document.getElementById('f_output').textContent = formatCurrency(h*hrs*52);
+                    });
+
+                } else if(key==='retirement-calculator' || key==='401k-calculator'){
+                    formWrap.appendChild(row('Current savings', 'f_current', 'number', '50000'));
+                    formWrap.appendChild(row('Annual contribution', 'f_contrib', 'number', '10000'));
+                    formWrap.appendChild(row('Expected annual return (%)', 'f_r', 'number', '5'));
+                    formWrap.appendChild(row('Years until retirement', 'f_n', 'number', '20'));
+                    const calcBtn = document.createElement('button');
+                    calcBtn.className = 'mt-2 px-4 py-2 bg-blue-600 text-white rounded';
+                    calcBtn.textContent = 'Estimate';
+                    formWrap.appendChild(calcBtn);
+                    resultWrap.innerHTML = `<div class="text-sm">Estimated savings</div><div id="f_output" class="text-2xl font-bold">-</div>`;
+                    calcBtn.addEventListener('click', ()=>{
+                        let P = parseFloat(document.getElementById('f_current').value)||0;
+                        const A = parseFloat(document.getElementById('f_contrib').value)||0;
+                        const r = (parseFloat(document.getElementById('f_r').value)||0)/100;
+                        const n = parseFloat(document.getElementById('f_n').value)||0;
+                        let fv = P * Math.pow(1+r,n) + (A * ( (Math.pow(1+r,n)-1)/r ));
+                        document.getElementById('f_output').textContent = formatCurrency(fv);
+                    });
+
+                } else {
+                    // default placeholder for unimplemented tools
+                    formWrap.innerHTML = '<p class="text-gray-600 dark:text-gray-300">This tool is available soon. You can still open the file directly.</p>';
+                    resultWrap.innerHTML = `<div class="text-sm">Open file</div><div><a class="underline text-blue-600" href="finance-business/${tool.file}">Open ${translate(tool.name)}</a></div>`;
+                }
+
+                container.appendChild(formWrap);
+                container.appendChild(resultWrap);
+                content.appendChild(container);
+
+                // back button
+                document.getElementById('backToList').addEventListener('click', ()=>{ openModal(); });
+            }
+
+            financeLink.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); });
+            const financeCardBtn = document.getElementById('financeCardBtn');
+            if(financeCardBtn) financeCardBtn.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); });
+            backdrop.addEventListener('click', closeModal);
+            closeBtn.addEventListener('click', closeModal);
+            document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+            // finance modal smart search wiring
+            const financeSearch = document.getElementById('financeSearch');
+            if(financeSearch){
+                financeSearch.addEventListener('input', (e)=>{ populateFinanceCards(e.target.value); });
+                // clear on close
+                closeBtn.addEventListener('click', ()=>{ financeSearch.value = ''; });
+                backdrop.addEventListener('click', ()=>{ financeSearch.value = ''; });
+            }
+
+            // Quick test helper: open finance modal when URL contains ?open=finance or #finance
+            try{
+                if(location.search.indexOf('open=finance')!==-1 || location.hash==='#finance'){
+                    // slight delay to ensure UI is ready
+                    setTimeout(()=>{ openModal(); }, 220);
+                }
+            }catch(e){ /* ignore in non-browser contexts */ }
+        })();
+    </script>
+    <script>
+        // Math & Science modal wiring (mirrors health modal behavior)
+        document.addEventListener('DOMContentLoaded', function(){
+            const MATH_TOOLS = [
+                {href: 'Math & Science/quadratic-calculator.html', title: 'Quadratic Calculator', desc: 'Solve ax² + bx + c'},
+                {href: 'Math & Science/matrix-determinant.html', title: 'Matrix Determinant', desc: '2x2 and 3x3 determinant'},
+                {href: 'Math & Science/random-number.html', title: 'Random Number Generator', desc: 'Integers or floats in a range'},
+                {href: 'Math & Science/rounding-calculator.html', title: 'Rounding Calculator', desc: 'Round by decimals or significant figures'},
+                {href: 'Math & Science/big-number.html', title: 'Big Number Formatter', desc: 'Commas or scientific notation'},
+                {href: 'Math & Science/statistics-mean-median-mode.html', title: 'Mean, Median & Mode', desc: 'Basic statistics'},
+                {href: 'Math & Science/standard-deviation.html', title: 'Standard Deviation', desc: 'Population or sample std dev'},
+                {href: 'Math & Science/probability-calculator.html', title: 'Probability Calculator', desc: 'Basic probability operations'},
+                {href: 'Math & Science/permutations-combinations.html', title: 'Permutations & Combinations', desc: 'nPr and nCr'},
+                {href: 'Math & Science/area-triangle.html', title: 'Triangle Area', desc: 'Base/height or Heron\'s formula'},
+                {href: 'Math & Science/area-circle.html', title: 'Circle Area', desc: 'Area and circumference'},
+                {href: 'Math & Science/distance-slope.html', title: 'Distance & Slope', desc: 'Between two points'},
+                {href: 'Math & Science/exponent-calculator.html', title: 'Exponent Calculator', desc: 'Calculate powers and roots'},
+                {href: 'Math & Science/fraction-calculator.html', title: 'Fraction Calculator', desc: 'Add, subtract, multiply and divide fractions'},
+                {href: 'Math & Science/log-calculator.html', title: 'Log Calculator', desc: 'Calculate logarithms'},
+                {href: 'Math & Science/percentage-calculator.html', title: 'Percentage Calculator', desc: 'Calculate percentages'},
+                {href: 'Math & Science/ratio-calculator.html', title: 'Ratio Calculator', desc: 'Simplify ratios and scale quantities'},
+                {href: 'Math & Science/root-calculator.html', title: 'Root Calculator', desc: 'Calculate nth roots and square roots'},
+                {href: 'Math & Science/scientific-calculator.html', title: 'Scientific Calculator', desc: 'Advanced scientific calculations'}
+            ];
+
+            const mathModal = document.getElementById('mathModal');
+            const mathContent = document.getElementById('mathContent');
+            const mathBackdrop = document.getElementById('mathBackdrop');
+            const mathClose = document.getElementById('mathClose');
+            const mathLink = document.getElementById('mathCategoryLink');
+
+            function createCard(tool){
+                const a = document.createElement('a');
+                a.href = tool.href;
+                a.className = 'block p-4 rounded-lg hover:shadow-md bg-gray-50 dark:bg-gray-900 border border-transparent hover:border-gray-200 dark:hover:border-gray-700';
+                a.innerHTML = `<h4 class="font-semibold text-gray-900 dark:text-gray-100">${tool.title}</h4><p class="text-sm text-gray-600 dark:text-gray-300">${tool.desc}</p>`;
+                return a;
+            }
+
+            function openMathModal(){
+                mathContent.innerHTML = '';
+                MATH_TOOLS.forEach(t=> mathContent.appendChild(createCard(t)));
+                mathModal.classList.remove('hidden');
+                setTimeout(()=>{ const first = mathContent.querySelector('a'); if(first) first.focus(); }, 120);
+                const badge = document.getElementById('sidebarSettingsBadge'); if(badge){ badge.style.display = 'inline-block'; setTimeout(()=> badge.style.display='none', 1800); }
+            }
+
+            function closeMathModal(){ mathModal.classList.add('hidden'); }
+
+            if(mathLink) mathLink.addEventListener('click', function(e){ e.preventDefault(); openMathModal(); });
+            const mathCardBtn = document.getElementById('mathCardBtn');
+            if(mathCardBtn) mathCardBtn.addEventListener('click', function(e){ e.preventDefault(); openMathModal(); });
+            if(mathClose) mathClose.addEventListener('click', closeMathModal);
+            if(mathBackdrop) mathBackdrop.addEventListener('click', closeMathModal);
+            document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !mathModal.classList.contains('hidden')) closeMathModal(); });
+        });
+    </script>
+    <!-- Mobile bottom settings removed; settings popup now lives inside the sidebar next to the small settings button -->
+
+    <!-- Mobile dropdown containers (reused lists but styled for mobile) -->
+    <div id="mobileLangDropdown" class="mobile-dropdown hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-2">
+        <div class="px-2 py-2"><input id="mobileLangSearch" placeholder="Search language..." class="w-full p-2 border rounded bg-white dark:bg-gray-700 text-sm" /></div>
+        <div id="mobileLangList" class="max-h-64 overflow-auto"></div>
+    </div>
+
+    <div id="mobileCurrDropdown" class="mobile-dropdown hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-2">
+        <div class="px-2 py-2"><input id="mobileCurrSearch" placeholder="Search currency or ISO..." class="w-full p-2 border rounded bg-white dark:bg-gray-700 text-sm" /></div>
+        <div id="mobileCurrList" class="max-h-64 overflow-auto"></div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeToggle2 = document.getElementById('darkModeToggle2');
+        
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        }
+        
+        darkModeToggle.addEventListener('click', toggleDarkMode);
+        darkModeToggle2.addEventListener('click', toggleDarkMode);
+
+        // Mobile Menu Toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Mobile Search Toggle
+        const mobileSearchButton = document.getElementById('mobileSearchButton');
+        const mobileSearchBar = document.getElementById('mobileSearchBar');
+
+        mobileSearchButton.addEventListener('click', () => {
+            mobileSearchBar.classList.toggle('hidden');
+        });
+
+        // Loading states for modals
+        function showModalLoading(modal) {
+            const content = modal.querySelector('.modal-content');
+            if (content) {
+                content.innerHTML = `
+                    <div class="flex items-center justify-center py-12">
+                        <div class="text-center">
+                            <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4"></div>
+                            <p class="text-gray-600 dark:text-gray-300">Loading calculators...</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Enhanced modal opening with loading
+        const originalOpenHealthModal = window.openHealthModal;
+        if (originalOpenHealthModal) {
+            window.openHealthModal = function() {
+                const modal = document.getElementById('healthModal');
+                showModalLoading(modal);
+                setTimeout(() => {
+                    originalOpenHealthModal();
+                }, 300);
+            };
+        }
+
+        // Success feedback for actions
+        function showSuccessMessage(message, duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => toast.classList.remove('translate-x-full'), 100);
+
+            // Animate out and remove
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, duration);
+        }
+
+        // Error feedback
+        function showErrorMessage(message, duration = 5000) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => toast.classList.remove('translate-x-full'), 100);
+
+            // Animate out and remove
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, duration);
+        }
+
+        // Enhanced copy functionality with feedback
+        const originalCopyBtn = document.querySelector('.result-card button[title*="Copy"]');
+        if (originalCopyBtn) {
+            originalCopyBtn.addEventListener('click', async () => {
+                const text = `BMI: ${bmiValueEl.textContent} - ${bmiCategoryEl.textContent}`;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showSuccessMessage('BMI result copied to clipboard!');
+                } catch (err) {
+                    showErrorMessage('Failed to copy to clipboard');
+                }
+            });
+        }
+
+        // Theme Switching
+        const themeDots = document.querySelectorAll('.theme-dot');
+        themeDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const theme = dot.getAttribute('data-theme');
+                document.body.className = `theme-${theme} bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100`;
+                
+                // Update active theme dot
+                themeDots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                
+                // Update CSS variables for glow effect
+                document.documentElement.style.setProperty('--glow', `0 0 15px rgba(${getThemeRgb(theme)}, 0.3)`);
+            });
+        });
+
+        // Language Selector
+        const languageToggle = document.getElementById('languageToggle');
+        const languageDropdown = document.getElementById('languageDropdown');
+        
+        languageToggle.addEventListener('click', () => {
+            languageDropdown.classList.toggle('hidden');
+        });
+
+        // Profile Dropdown
+        const profileToggle = document.getElementById('profileToggle');
+        const profileDropdown = document.getElementById('profileDropdown');
+        
+        profileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            profileDropdown.classList.toggle('hidden');
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!languageToggle.contains(e.target)) {
+                languageDropdown.classList.add('hidden');
+            }
+            if (!profileToggle.contains(e.target)) {
+                profileDropdown.classList.add('hidden');
+            }
+        });
+
+        // Initialize theme based on system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Set initial theme glow
+        document.documentElement.style.setProperty('--glow', '0 0 15px rgba(59, 130, 246, 0.3)');
+
+        // Helper function to get theme RGB
+        function getThemeRgb(theme) {
+            switch(theme) {
+                case 'green': return '16, 185, 129';
+                case 'purple': return '139, 92, 246';
+                case 'red': return '239, 68, 68';
+                default: return '59, 130, 246';
+            }
+        }
+    </script>
+    <script>
+        // --- Small utilities ---
+        function toKg(value, unit) {
+            if (unit === 'kg') return Number(value);
+            // lbs to kg
+            return Number(value) * 0.45359237;
+        }
+
+        function feetInchesToMeters(feet, inches) {
+            const totalInches = Number(feet) * 12 + Number(inches);
+            const meters = totalInches * 0.0254;
+            return meters;
+        }
+
+        // --- BMI Calculation ---
+        const calculateBtn = document.getElementById('calculateBmi');
+        const bmiValueEl = document.getElementById('bmiValue');
+        const bmiCategoryEl = document.getElementById('bmiCategory');
+        const bmiBadge = document.getElementById('bmiBadge');
+        const bmiCategoryText = document.getElementById('bmiCategoryText');
+        const idealWeightEl = document.getElementById('idealWeight');
+        const recommendationEl = document.getElementById('bmiRecommendation');
+        const errorMessages = document.getElementById('errorMessages');
+        const errorList = document.getElementById('errorList');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const calculateBtnText = document.getElementById('calculateBtnText');
+
+        // Weight unit update function
+        function updateWeightUnit() {
+            const unit = document.getElementById('weightUnit').value;
+            const display = document.getElementById('weightUnitDisplay');
+            display.textContent = unit === 'lbs' ? 'lbs' : 'kg';
+
+            // Update placeholder based on unit
+            const weightInput = document.getElementById('weightValue');
+            weightInput.placeholder = unit === 'lbs' ? 'Weight in lbs' : 'Weight in kg';
+
+            // Convert existing value if present
+            const currentValue = parseFloat(weightInput.value);
+            if (!isNaN(currentValue) && currentValue > 0) {
+                if (unit === 'kg') {
+                    weightInput.value = (currentValue * 0.45359237).toFixed(1);
+                } else {
+                    weightInput.value = (currentValue / 0.45359237).toFixed(1);
+                }
+            }
+        }
+
+        // Validation function
+        function validateInputs() {
+            const errors = [];
+            const feet = parseFloat(document.getElementById('heightFeet').value);
+            const inches = parseFloat(document.getElementById('heightInches').value);
+            const weight = parseFloat(document.getElementById('weightValue').value);
+            const age = parseFloat(document.getElementById('age').value);
+
+            // Height validation
+            if (!feet || feet < 0 || feet > 8) {
+                errors.push('Height (feet) must be between 0 and 8');
+            }
+            if (!inches || inches < 0 || inches > 11) {
+                errors.push('Height (inches) must be between 0 and 11');
+            }
+            if (feet === 0 && inches === 0) {
+                errors.push('Please enter a valid height');
+            }
+
+            // Weight validation
+            if (!weight || weight <= 0 || weight > 1000) {
+                errors.push('Weight must be between 1 and 1000');
+            }
+
+            // Age validation (optional)
+            if (age && (age < 0 || age > 120)) {
+                errors.push('Age must be between 0 and 120 years');
+            }
+
+            return errors;
+        }
+
+        function updateBmiUI(bmi) {
+            const rounded = Math.round(bmi * 10) / 10;
+            bmiValueEl.textContent = rounded;
+
+            let category = '';
+            let color = 'gray';
+            let rec = '';
+            let badgeText = '';
+
+            if (bmi < 18.5) {
+                category = 'Underweight (< 18.5)';
+                color = 'yellow-400';
+                badgeText = 'Underweight';
+                rec = 'Consider consulting a healthcare professional about healthy weight gain strategies';
+            } else if (bmi < 25) {
+                category = 'Normal (18.5 - 24.9)';
+                color = 'green-500';
+                badgeText = 'Normal';
+                rec = 'Great! Maintain your healthy weight with balanced nutrition and regular exercise';
+            } else if (bmi < 30) {
+                category = 'Overweight (25 - 29.9)';
+                color = 'amber-500';
+                badgeText = 'Overweight';
+                rec = 'Consider moderate weight loss through healthy eating and increased physical activity';
+            } else {
+                category = 'Obese (≥ 30)';
+                color = 'red-500';
+                badgeText = 'Obese';
+                rec = 'Please consult a healthcare professional for personalized weight management guidance';
+            }
+
+            bmiCategoryEl.textContent = category;
+            bmiCategoryText.className = `text-xl font-bold text-${color} flex items-center justify-center`;
+            bmiBadge.textContent = badgeText;
+            bmiBadge.className = `absolute top-0 right-0 bg-${color} text-white text-xs font-bold px-3 py-1 rounded-full shadow-md`;
+            recommendationEl.textContent = rec;
+
+            // Update ideal weight rough estimate for given height
+            const feet = document.getElementById('heightFeet').value || 0;
+            const inches = document.getElementById('heightInches').value || 0;
+            const unit = document.getElementById('weightUnit').value || 'lbs';
+            const hMeters = feetInchesToMeters(feet, inches);
+
+            // healthy BMI range 18.5 - 24.9
+            const minKg = 18.5 * (hMeters * hMeters);
+            const maxKg = 24.9 * (hMeters * hMeters);
+
+            let minWeight, maxWeight, unitLabel;
+            if (unit === 'kg') {
+                minWeight = Math.round(minKg);
+                maxWeight = Math.round(maxKg);
+                unitLabel = 'kg';
+            } else {
+                minWeight = Math.round(minKg / 0.45359237);
+                maxWeight = Math.round(maxKg / 0.45359237);
+                unitLabel = 'lbs';
+            }
+
+            idealWeightEl.textContent = `${minWeight} - ${maxWeight} ${unitLabel}`;
+        }
+
+        // Show loading state
+        function showLoading() {
+            loadingSpinner.classList.remove('hidden');
+            calculateBtnText.textContent = 'Calculating...';
+            calculateBtn.disabled = true;
+            calculateBtn.classList.add('opacity-75', 'cursor-not-allowed');
+        }
+
+        // Hide loading state
+        function hideLoading() {
+            loadingSpinner.classList.add('hidden');
+            calculateBtnText.textContent = 'Calculate BMI';
+            calculateBtn.disabled = false;
+            calculateBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+        }
+
+        // Show errors
+        function showErrors(errors) {
+            errorList.innerHTML = '';
+            errors.forEach(error => {
+                const li = document.createElement('li');
+                li.textContent = error;
+                errorList.appendChild(li);
+            });
+            errorMessages.classList.remove('hidden');
+        }
+
+        // Hide errors
+        function hideErrors() {
+            errorMessages.classList.add('hidden');
+        }
+
+        calculateBtn.addEventListener('click', async () => {
+            hideErrors();
+
+            // Validate inputs
+            const errors = validateInputs();
+            if (errors.length > 0) {
+                showErrors(errors);
+                return;
+            }
+
+            // Show loading
+            showLoading();
+
+            // Get values
+            const feet = parseFloat(document.getElementById('heightFeet').value);
+            const inches = parseFloat(document.getElementById('heightInches').value);
+            const weight = parseFloat(document.getElementById('weightValue').value);
+            const unit = document.getElementById('weightUnit').value;
+
+            // Calculate BMI
+            const heightM = feetInchesToMeters(feet, inches);
+            const weightKg = toKg(weight, unit);
+
+            // Simulate processing time for better UX
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            const bmi = weightKg / (heightM * heightM);
+
+            // Update UI
+            updateBmiUI(bmi);
+
+            // Hide loading
+            hideLoading();
+
+            // Scroll to results on mobile
+            if (window.innerWidth < 768) {
+                document.getElementById('bmiCircle').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }
+        });
+
+        // Gender toggle
+        document.querySelectorAll('.gender-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.gender-btn').forEach(b => {
+                    b.classList.remove('bg-blue-500', 'text-white');
+                    b.classList.add('bg-gray-100');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('bg-blue-500', 'text-white');
+                btn.setAttribute('aria-pressed', 'true');
+            });
+        });
+
+        // --- Tabs ---
+        document.querySelectorAll('.calculator-section').forEach(section => {
+            // no-op, multiple sections may exist
+        });
+
+        const tabButtons = Array.from(document.querySelectorAll('.flex.border-b button'));
+        const tabPanels = Array.from(document.querySelectorAll('.calculator-section'));
+
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('tab-active'));
+                btn.classList.add('tab-active');
+                // Currently a single panel shown; this is placeholder for multi-tab logic
+            });
+        });
+
+        // --- Search filtering (siteSearch and mobile) ---
+        const siteSearch = document.getElementById('siteSearch');
+        const mobileSiteSearch = document.getElementById('mobileSiteSearch');
+
+        function filterCategories(query) {
+            const q = String(query || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('.category-card');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (!q || text.includes(q)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        if (siteSearch) siteSearch.addEventListener('input', (e) => filterCategories(e.target.value));
+        if (mobileSiteSearch) mobileSiteSearch.addEventListener('input', (e) => filterCategories(e.target.value));
+
+        // --- Copy / Share / Export ---
+        document.querySelectorAll('.result-card .tool-button').forEach(btn => {
+            // placeholder styling - existing tool buttons are used for redo/history etc.
+        });
+
+        const copyBtn = Array.from(document.querySelectorAll('.result-card button')).find(b => b.textContent.trim().startsWith('Copy'));
+        const shareBtn = Array.from(document.querySelectorAll('.result-card button')).find(b => b.textContent.trim().startsWith('Share'));
+        const exportBtn = Array.from(document.querySelectorAll('.result-card button')).find(b => b.textContent.trim().startsWith('Export'));
+
+        if (copyBtn) copyBtn.addEventListener('click', async () => {
+            const text = `BMI: ${bmiValueEl.textContent} - ${bmiCategoryEl.textContent}`;
+            try {
+                await navigator.clipboard.writeText(text);
+                copyBtn.textContent = 'Copied';
+                setTimeout(() => copyBtn.innerHTML = '<i class="fas fa-copy mr-2"></i> Copy', 1500);
+            } catch (err) {
+                alert('Unable to copy to clipboard');
+            }
+        });
+
+        if (shareBtn) shareBtn.addEventListener('click', async () => {
+            const shareText = `My BMI is ${bmiValueEl.textContent} (${bmiCategoryEl.textContent})`;
+            if (navigator.share) {
+                try { await navigator.share({ title: 'My BMI', text: shareText }); }
+                catch (e) { /* user cancelled */ }
+            } else {
+                prompt('Share this text', shareText);
+            }
+       });
+
+       // Social Media Sharing Buttons
+      const shareFacebookBtn = document.getElementById('shareFacebook');
+      const shareTwitterBtn = document.getElementById('shareTwitter');
+      const shareInstagramBtn = document.getElementById('shareInstagram');
+      const shareLinkedInBtn = document.getElementById('shareLinkedIn');
+
+      // Get current page URL and title
+      const currentPageUrl = encodeURIComponent(window.location.href);
+      const pageTitle = encodeURIComponent(document.title);
+
+      if (shareFacebookBtn) {
+           shareFacebookBtn.addEventListener('click', () => {
+               const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${currentPageUrl}`;
+               window.open(facebookUrl, '_blank', 'width=600,height=400');
+           });
+       }
+
+       if (shareTwitterBtn) {
+           shareTwitterBtn.addEventListener('click', () => {
+               const twitterUrl = `https://twitter.com/intent/tweet?url=${currentPageUrl}&text=${pageTitle}`;
+               window.open(twitterUrl, '_blank', 'width=600,height=400');
+           });
+      }
+
+      if (shareInstagramBtn) {
+          shareInstagramBtn.addEventListener('click', () => {
+              // Instagram doesn't have a direct sharing URL like Facebook or Twitter
+              // We'll copy the URL to clipboard and notify the user to paste it in Instagram
+              const textToCopy = `${pageTitle}: ${currentPageUrl}`;
+              if (navigator.clipboard) {
+                  navigator.clipboard.writeText(textToCopy).then(() => {
+                      alert('Link copied to clipboard. You can now paste it in Instagram.');
+                  }).catch(err => {
+                      console.error('Failed to copy: ', err);
+                      // Fallback for older browsers
+                      const textArea = document.createElement('textarea');
+                      textArea.value = textToCopy;
+                      document.body.appendChild(textArea);
+                      textArea.select();
+                      document.execCommand('copy');
+                      document.body.removeChild(textArea);
+                      alert('Link copied to clipboard. You can now paste it in Instagram.');
+                  });
+              } else {
+                  // Fallback for browsers that don't support navigator.clipboard
+                  const textArea = document.createElement('textarea');
+                  textArea.value = textToCopy;
+                  document.body.appendChild(textArea);
+                  textArea.select();
+                  document.execCommand('copy');
+                  document.body.removeChild(textArea);
+                  alert('Link copied to clipboard. You can now paste it in Instagram.');
+              }
+          });
+      }
+
+      if (shareLinkedInBtn) {
+           shareLinkedInBtn.addEventListener('click', () => {
+               const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${currentPageUrl}`;
+               window.open(linkedInUrl, '_blank', 'width=600,height=400');
+           });
+       }
+
+       if (exportBtn) exportBtn.addEventListener('click', () => {
+            const payload = {
+                bmi: bmiValueEl.textContent,
+                category: bmiCategoryEl.textContent,
+                idealWeight: idealWeightEl.textContent,
+                recommendation: recommendationEl.textContent,
+                generatedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `bmi-result-${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        });
+
+        // Accessibility: keyboard support for sidebar toggle and profile
+        sidebarToggle.setAttribute('aria-controls', 'sidebar');
+        sidebarToggle.setAttribute('aria-expanded', 'false');
+        sidebarToggle.addEventListener('click', () => {
+            const expanded = sidebar.classList.contains('-translate-x-full') === false;
+            sidebarToggle.setAttribute('aria-expanded', String(!expanded));
+        });
+
+        // Persist theme choice in localStorage (basic)
+        document.querySelectorAll('.theme-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                localStorage.setItem('calcpro_theme', dot.getAttribute('data-theme'));
+            });
+        });
+
+        (function applySavedTheme(){
+            const t = localStorage.getItem('calcpro_theme');
+            if (t) {
+                const el = document.querySelector(`.theme-dot[data-theme="${t}"]`);
+                if (el) el.click();
+            }
+        })();
+
+        // Language & Currency persistence and helpers
+        (function(){
+            const langBtn = document.getElementById('languageToggle');
+            const langDrop = document.getElementById('languageDropdown');
+            const langList = document.getElementById('languageList');
+            const langSearch = document.getElementById('languageSearch');
+            const currBtn = document.getElementById('currencyToggle');
+            const currDrop = document.getElementById('currencyDropdown');
+            const currList = document.getElementById('currencyList');
+            const currSearch = document.getElementById('currencySearch');
+
+            // 36 languages (ISO code + display)
+            const LANGS = [
+                ['en','English'],['hi','हिन्दी'],['es','Español'],['fr','Français'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['pt','Português'],['ar','العربية'],['bn','বাংলা'],['pa','ਪੰਜਾਬੀ'],['ur','اردو'],['vi','Tiếng Việt'],['id','Bahasa Indonesia'],['tr','Türkçe'],['it','Italiano'],['nl','Nederlands'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['pl','Polski'],['cs','Čeština'],['el','Ελληνικά'],['he','עברית'],['ko','한국어'],['ro','Română'],['hu','Magyar'],['th','ไทย'],['ms','Bahasa Melayu'],['fa','فارسی'],['sr','Српски'],['sk','Slovenčina'],['bg','Български'],['uk','Українська']
+            ];
+
+            // 54 common currencies (ISO, name)
+            const CURRENCIES = [
+                ['USD','US Dollar'],['EUR','Euro'],['GBP','British Pound'],['INR','Indian Rupee'],['JPY','Japanese Yen'],['CNY','Chinese Yuan'],['AUD','Australian Dollar'],['CAD','Canadian Dollar'],['CHF','Swiss Franc'],['SEK','Swedish Krona'],['NZD','New Zealand Dollar'],['SGD','Singapore Dollar'],['KRW','South Korean Won'],['ZAR','South African Rand'],['BRL','Brazilian Real'],['RUB','Russian Ruble'],['MXN','Mexican Peso'],['IDR','Indonesian Rupiah'],['TRY','Turkish Lira'],['SAR','Saudi Riyal'],['AED','UAE Dirham'],['THB','Thai Baht'],['MYR','Malaysian Ringgit'],['PHP','Philippine Peso'],['VND','Vietnam Dong'],['EGP','Egyptian Pound'],['NGN','Nigerian Naira'],['PKR','Pakistani Rupee'],['BDT','Bangladeshi Taka'],['ILS','Israeli New Shekel'],['KWD','Kuwaiti Dinar'],['QAR','Qatari Riyal'],['DZD','Algerian Dinar'],['CLP','Chilean Peso'],['COP','Colombian Peso'],['PEN','Peruvian Sol'],['ARS','Argentine Peso'],['HUF','Hungarian Forint'],['CZK','Czech Koruna'],['DKK','Danish Krone'],['NOK','Norwegian Krone'],['HRK','Croatian Kuna'],['RON','Romanian Leu'],['BGN','Bulgarian Lev'],['LKR','Sri Lankan Rupee'],['MAD','Moroccan Dirham'],['GHS','Ghanaian Cedi'],['KZT','Kazakhstani Tenge'],['ISK','Iceland Krona'],['UAH','Ukrainian Hryvnia'],['OMR','Omani Rial'],['BHD','Bahraini Dinar'],['LRD','Liberian Dollar']
+            ];
+
+            // load saved or default
+            window.__calcLang = localStorage.getItem('calc_lang') || (navigator.language ? navigator.language.split('-')[0] : 'en');
+            window.__calcCurrency = localStorage.getItem('calc_currency') || 'USD';
+            window.__calcLocale = localStorage.getItem('calc_locale') || navigator.language || 'en-US';
+
+            function updateLanguageUI(){
+                langBtn.innerHTML = '<i class="fas fa-globe mr-1"></i> ' + (window.__calcLang === 'hi' ? 'HI' : window.__calcLang.toUpperCase()) + ' <i class="fas fa-chevron-down ml-1 text-xs"></i>';
+                try { document.documentElement.lang = window.__calcLang; } catch(e){}
+            }
+
+            function updateCurrencyUI(){
+                currBtn.innerHTML = window.__calcCurrency + ' <i class="fas fa-chevron-down ml-2 text-xs"></i>';
+            }
+
+            // populate lists (desktop)
+            function buildLangList(filter){
+                langList.innerHTML = '';
+                LANGS.filter(l => !filter || l[1].toLowerCase().includes(filter) || l[0].toLowerCase().includes(filter)).forEach(l => {
+                    const b = document.createElement('button');
+                    b.className = 'w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors';
+                    b.dataset.lang = l[0];
+                    b.textContent = l[1] + ' (' + l[0] + ')';
+                    b.addEventListener('click', ()=>{ window.__calcLang = l[0]; localStorage.setItem('calc_lang', l[0]); updateLanguageUI(); langDrop.classList.add('hidden'); mobileLangDropdown.classList.add('hidden'); mobileLangLabel.textContent = l[0].toUpperCase(); showSidebarBadge(); });
+                    langList.appendChild(b);
+                });
+            }
+
+            function buildCurrencyList(filter){
+                currList.innerHTML = '';
+                CURRENCIES.filter(c => !filter || c[1].toLowerCase().includes(filter) || c[0].toLowerCase().includes(filter)).forEach(c => {
+                    const b = document.createElement('button');
+                    b.className = 'w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors';
+                    b.dataset.curr = c[0];
+                    b.textContent = c[0] + ' — ' + c[1];
+                    b.addEventListener('click', ()=>{ window.__calcCurrency = c[0]; localStorage.setItem('calc_currency', c[0]); updateCurrencyUI(); currDrop.classList.add('hidden'); mobileCurrDropdown.classList.add('hidden'); mobileCurrLabel.textContent = c[0]; showSidebarBadge(); });
+                    currList.appendChild(b);
+                })
+            }
+
+            // populate mobile lists
+            function buildMobileLangList(filter){
+                mobileLangList.innerHTML = '';
+                LANGS.filter(l => !filter || l[1].toLowerCase().includes(filter) || l[0].toLowerCase().includes(filter)).forEach(l => {
+                    const b = document.createElement('button');
+                    b.className = 'w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors';
+                    b.dataset.lang = l[0];
+                    b.textContent = l[1] + ' (' + l[0] + ')';
+                    b.addEventListener('click', ()=>{ window.__calcLang = l[0]; localStorage.setItem('calc_lang', l[0]); updateLanguageUI(); mobileLangDropdown.classList.add('hidden'); languageDropdown.classList.add('hidden'); mobileLangLabel.textContent = l[0].toUpperCase(); showSidebarBadge(); });
+                    mobileLangList.appendChild(b);
+                });
+            }
+
+            function buildMobileCurrList(filter){
+                mobileCurrList.innerHTML = '';
+                CURRENCIES.filter(c => !filter || c[1].toLowerCase().includes(filter) || c[0].toLowerCase().includes(filter)).forEach(c => {
+                    const b = document.createElement('button');
+                    b.className = 'w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors';
+                    b.dataset.curr = c[0];
+                    b.textContent = c[0] + ' — ' + c[1];
+                    b.addEventListener('click', ()=>{ window.__calcCurrency = c[0]; localStorage.setItem('calc_currency', c[0]); updateCurrencyUI(); mobileCurrDropdown.classList.add('hidden'); currencyDropdown.classList.add('hidden'); mobileCurrLabel.textContent = c[0]; showSidebarBadge(); });
+                    mobileCurrList.appendChild(b);
+                })
+            }
+
+            buildLangList(); buildCurrencyList(); buildMobileLangList(); buildMobileCurrList();
+
+            // sidebar badge helper
+            const sidebarBadge = document.getElementById('sidebarSettingsBadge');
+            function showSidebarBadge(){
+                if(!sidebarBadge) return;
+                sidebarBadge.style.display = 'flex';
+                setTimeout(()=>{ sidebarBadge.style.display = 'none'; }, 1800);
+            }
+
+            // search handlers (desktop)
+            langSearch.addEventListener('input', ()=> buildLangList(langSearch.value.trim().toLowerCase()));
+            currSearch.addEventListener('input', ()=> buildCurrencyList(currSearch.value.trim().toLowerCase()));
+
+            // mobile search handlers
+            mobileLangSearch.addEventListener('input', ()=> buildMobileLangList(mobileLangSearch.value.trim().toLowerCase()));
+            mobileCurrSearch.addEventListener('input', ()=> buildMobileCurrList(mobileCurrSearch.value.trim().toLowerCase()));
+
+            // toggle open/close (desktop)
+            langBtn.addEventListener('click', (e)=>{ e.stopPropagation(); langDrop.classList.toggle('hidden'); langSearch.focus(); });
+            currBtn.addEventListener('click', (e)=>{ e.stopPropagation(); currDrop.classList.toggle('hidden'); currSearch.focus(); });
+
+            // mobile button wiring
+            const mobileLangBtn = document.getElementById('mobileLangBtn');
+            const mobileCurrBtn = document.getElementById('mobileCurrBtn');
+            const mobileDarkBtn = document.getElementById('mobileDarkBtn');
+            const mobileLangDropdown = document.getElementById('mobileLangDropdown');
+            const mobileCurrDropdown = document.getElementById('mobileCurrDropdown');
+            const mobileLangList = document.getElementById('mobileLangList');
+            const mobileCurrList = document.getElementById('mobileCurrList');
+            const mobileLangSearch = document.getElementById('mobileLangSearch');
+            const mobileCurrSearch = document.getElementById('mobileCurrSearch');
+            const mobileLangLabel = document.getElementById('mobileLangLabel');
+            const mobileCurrLabel = document.getElementById('mobileCurrLabel');
+
+            mobileLangBtn.addEventListener('click', (e)=>{ e.stopPropagation(); mobileLangDropdown.classList.toggle('hidden'); mobileLangSearch.focus(); });
+            mobileCurrBtn.addEventListener('click', (e)=>{ e.stopPropagation(); mobileCurrDropdown.classList.toggle('hidden'); mobileCurrSearch.focus(); });
+            mobileDarkBtn.addEventListener('click', ()=>{ toggleDarkMode(); });
+
+            // settings popup lives inside the sidebar; sidebar button toggles it
+            const mobileSettingsPopup = document.getElementById('mobileSettingsPopup');
+            const sidebarSettingsFloat = document.getElementById('sidebarSettingsFloat');
+            if(sidebarSettingsFloat){
+                sidebarSettingsFloat.addEventListener('click', (e)=>{ e.stopPropagation(); mobileSettingsPopup.classList.toggle('hidden'); });
+            }
+
+            // close popup when clicking outside (augment existing behavior)
+            document.addEventListener('click', (e)=>{
+                if(mobileSettingsPopup && !mobileSettingsPopup.contains(e.target) && !sidebarSettingsFloat.contains(e.target)){
+                    mobileSettingsPopup.classList.add('hidden');
+                }
+            });
+
+            // close when clicking outside (preserve existing behavior)
+            document.addEventListener('click', ()=>{ langDrop.classList.add('hidden'); currDrop.classList.add('hidden'); mobileLangDropdown.classList.add('hidden'); mobileCurrDropdown.classList.add('hidden'); });
+
+            updateLanguageUI(); updateCurrencyUI();
+        })();
+    </script>
+</body>
+</html>
